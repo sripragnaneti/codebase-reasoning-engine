@@ -1,0 +1,2292 @@
+[
+  {
+    "id": "bab7cdfdcbe5a5f3fadf61d5de49a256",
+    "file_path": "C:\\Users\\sripr\\genai\\flasky\\config.py",
+    "symbol_name": "Config",
+    "type": "ClassDef",
+    "imports": [
+      "os",
+      "logging",
+      "logging.handlers",
+      "logging",
+      "logging",
+      "logging",
+      "logging",
+      "logging",
+      "logging.handlers",
+      "werkzeug.middleware.proxy_fix",
+      "werkzeug.contrib.fixers"
+    ],
+    "embedding_text": "\nFile: C:\\Users\\sripr\\genai\\flasky\\config.py\nSymbol: Config\nType: ClassDef\nImports: os, logging, logging.handlers, logging, logging, logging, logging, logging, logging.handlers, werkzeug.middleware.proxy_fix, werkzeug.contrib.fixers\n\nCode:\nclass Config:\n    SECRET_KEY = os.environ.get('SECRET_KEY') or 'hard to guess string'\n    MAIL_SERVER = os.environ.get('MAIL_SERVER', 'smtp.googlemail.com')\n    MAIL_PORT = int(os.environ.get('MAIL_PORT', '587'))\n    MAIL_USE_TLS = os.environ.get('MAIL_USE_TLS', 'true').lower() in \\\n        ['true', 'on', '1']\n    MAIL_USERNAME = os.environ.get('MAIL_USERNAME')\n    MAIL_PASSWORD = os.environ.get('MAIL_PASSWORD')\n    FLASKY_MAIL_SUBJECT_PREFIX = '[Flasky]'\n    FLASKY_MAIL_SENDER = 'Flasky Admin <flasky@example.com>'\n    FLASKY_ADMIN = os.environ.get('FLASKY_ADMIN')\n    SSL_REDIRECT = False\n    SQLALCHEMY_TRACK_MODIFICATIONS = False\n    SQLALCHEMY_RECORD_QUERIES = True\n    FLASKY_POSTS_PER_PAGE = 20\n    FLASKY_FOLLOWERS_PER_PAGE = 50\n    FLASKY_COMMENTS_PER_PAGE = 30\n    FLASKY_SLOW_DB_QUERY_TIME = 0.5\n\n    @staticmethod\n    def init_app(app):\n        pass\n"
+  },
+  {
+    "id": "37c0b49c1ac186e0ce5d1da5a3d0f729",
+    "file_path": "C:\\Users\\sripr\\genai\\flasky\\config.py",
+    "symbol_name": "DevelopmentConfig",
+    "type": "ClassDef",
+    "imports": [
+      "os",
+      "logging",
+      "logging.handlers",
+      "logging",
+      "logging",
+      "logging",
+      "logging",
+      "logging",
+      "logging.handlers",
+      "werkzeug.middleware.proxy_fix",
+      "werkzeug.contrib.fixers"
+    ],
+    "embedding_text": "\nFile: C:\\Users\\sripr\\genai\\flasky\\config.py\nSymbol: DevelopmentConfig\nType: ClassDef\nImports: os, logging, logging.handlers, logging, logging, logging, logging, logging, logging.handlers, werkzeug.middleware.proxy_fix, werkzeug.contrib.fixers\n\nCode:\nclass DevelopmentConfig(Config):\n    DEBUG = True\n    SQLALCHEMY_DATABASE_URI = os.environ.get('DEV_DATABASE_URL') or \\\n        'sqlite:///' + os.path.join(basedir, 'data-dev.sqlite')\n"
+  },
+  {
+    "id": "c77b0387afaaee5b24252344d2bbe289",
+    "file_path": "C:\\Users\\sripr\\genai\\flasky\\config.py",
+    "symbol_name": "TestingConfig",
+    "type": "ClassDef",
+    "imports": [
+      "os",
+      "logging",
+      "logging.handlers",
+      "logging",
+      "logging",
+      "logging",
+      "logging",
+      "logging",
+      "logging.handlers",
+      "werkzeug.middleware.proxy_fix",
+      "werkzeug.contrib.fixers"
+    ],
+    "embedding_text": "\nFile: C:\\Users\\sripr\\genai\\flasky\\config.py\nSymbol: TestingConfig\nType: ClassDef\nImports: os, logging, logging.handlers, logging, logging, logging, logging, logging, logging.handlers, werkzeug.middleware.proxy_fix, werkzeug.contrib.fixers\n\nCode:\nclass TestingConfig(Config):\n    TESTING = True\n    SQLALCHEMY_DATABASE_URI = os.environ.get('TEST_DATABASE_URL') or \\\n        'sqlite://'\n    WTF_CSRF_ENABLED = False\n"
+  },
+  {
+    "id": "b57ddc30ad6ba6116384c11e8ce48b49",
+    "file_path": "C:\\Users\\sripr\\genai\\flasky\\config.py",
+    "symbol_name": "ProductionConfig",
+    "type": "ClassDef",
+    "imports": [
+      "os",
+      "logging",
+      "logging.handlers",
+      "logging",
+      "logging",
+      "logging",
+      "logging",
+      "logging",
+      "logging.handlers",
+      "werkzeug.middleware.proxy_fix",
+      "werkzeug.contrib.fixers"
+    ],
+    "embedding_text": "\nFile: C:\\Users\\sripr\\genai\\flasky\\config.py\nSymbol: ProductionConfig\nType: ClassDef\nImports: os, logging, logging.handlers, logging, logging, logging, logging, logging, logging.handlers, werkzeug.middleware.proxy_fix, werkzeug.contrib.fixers\n\nCode:\nclass ProductionConfig(Config):\n    SQLALCHEMY_DATABASE_URI = os.environ.get('DATABASE_URL') or \\\n        'sqlite:///' + os.path.join(basedir, 'data.sqlite')\n    SERVER_NAME = os.environ['SERVER_NAME']  # configure the domain name in use\n\n    @classmethod\n    def init_app(cls, app):\n        Config.init_app(app)\n\n        # email errors to the administrators\n        import logging\n        from logging.handlers import SMTPHandler\n        credentials = None\n        secure = None\n        if getattr(cls, 'MAIL_USERNAME', None) is not None:\n            credentials = (cls.MAIL_USERNAME, cls.MAIL_PASSWORD)\n            if getattr(cls, 'MAIL_USE_TLS', None):\n                secure = ()\n        mail_handler = SMTPHandler(\n            mailhost=(cls.MAIL_SERVER, cls.MAIL_PORT),\n            fromaddr=cls.FLASKY_MAIL_SENDER,\n            toaddrs=[cls.FLASKY_ADMIN],\n            subject=cls.FLASKY_MAIL_SUBJECT_PREFIX + ' Application Error',\n            credentials=credentials,\n            secure=secure)\n        mail_handler.setLevel(logging.ERROR)\n        app.logger.addHandler(mail_handler)\n"
+  },
+  {
+    "id": "c2d07d15f1863ee505834df86b3d1289",
+    "file_path": "C:\\Users\\sripr\\genai\\flasky\\config.py",
+    "symbol_name": "HerokuConfig",
+    "type": "ClassDef",
+    "imports": [
+      "os",
+      "logging",
+      "logging.handlers",
+      "logging",
+      "logging",
+      "logging",
+      "logging",
+      "logging",
+      "logging.handlers",
+      "werkzeug.middleware.proxy_fix",
+      "werkzeug.contrib.fixers"
+    ],
+    "embedding_text": "\nFile: C:\\Users\\sripr\\genai\\flasky\\config.py\nSymbol: HerokuConfig\nType: ClassDef\nImports: os, logging, logging.handlers, logging, logging, logging, logging, logging, logging.handlers, werkzeug.middleware.proxy_fix, werkzeug.contrib.fixers\n\nCode:\nclass HerokuConfig(ProductionConfig):\n    SSL_REDIRECT = True if os.environ.get('DYNO') else False\n\n    @classmethod\n    def init_app(cls, app):\n        ProductionConfig.init_app(app)\n\n        # handle reverse proxy server headers\n        try:\n            from werkzeug.middleware.proxy_fix import ProxyFix\n        except ImportError:\n            from werkzeug.contrib.fixers import ProxyFix\n        app.wsgi_app = ProxyFix(app.wsgi_app)\n\n        # log to stderr\n        import logging\n        from logging import StreamHandler\n        file_handler = StreamHandler()\n        file_handler.setLevel(logging.INFO)\n        app.logger.addHandler(file_handler)\n"
+  },
+  {
+    "id": "a062f240deba32f4dd51910ee708857c",
+    "file_path": "C:\\Users\\sripr\\genai\\flasky\\config.py",
+    "symbol_name": "DockerConfig",
+    "type": "ClassDef",
+    "imports": [
+      "os",
+      "logging",
+      "logging.handlers",
+      "logging",
+      "logging",
+      "logging",
+      "logging",
+      "logging",
+      "logging.handlers",
+      "werkzeug.middleware.proxy_fix",
+      "werkzeug.contrib.fixers"
+    ],
+    "embedding_text": "\nFile: C:\\Users\\sripr\\genai\\flasky\\config.py\nSymbol: DockerConfig\nType: ClassDef\nImports: os, logging, logging.handlers, logging, logging, logging, logging, logging, logging.handlers, werkzeug.middleware.proxy_fix, werkzeug.contrib.fixers\n\nCode:\nclass DockerConfig(ProductionConfig):\n    @classmethod\n    def init_app(cls, app):\n        ProductionConfig.init_app(app)\n\n        # log to stderr\n        import logging\n        from logging import StreamHandler\n        file_handler = StreamHandler()\n        file_handler.setLevel(logging.INFO)\n        app.logger.addHandler(file_handler)\n"
+  },
+  {
+    "id": "cb758dec99d8f75243519017dd80767b",
+    "file_path": "C:\\Users\\sripr\\genai\\flasky\\config.py",
+    "symbol_name": "UnixConfig",
+    "type": "ClassDef",
+    "imports": [
+      "os",
+      "logging",
+      "logging.handlers",
+      "logging",
+      "logging",
+      "logging",
+      "logging",
+      "logging",
+      "logging.handlers",
+      "werkzeug.middleware.proxy_fix",
+      "werkzeug.contrib.fixers"
+    ],
+    "embedding_text": "\nFile: C:\\Users\\sripr\\genai\\flasky\\config.py\nSymbol: UnixConfig\nType: ClassDef\nImports: os, logging, logging.handlers, logging, logging, logging, logging, logging, logging.handlers, werkzeug.middleware.proxy_fix, werkzeug.contrib.fixers\n\nCode:\nclass UnixConfig(ProductionConfig):\n    @classmethod\n    def init_app(cls, app):\n        ProductionConfig.init_app(app)\n\n        # log to syslog\n        import logging\n        from logging.handlers import SysLogHandler\n        syslog_handler = SysLogHandler()\n        syslog_handler.setLevel(logging.INFO)\n        app.logger.addHandler(syslog_handler)\n"
+  },
+  {
+    "id": "92baafee5e2a3886032bfb187aaf8c58",
+    "file_path": "C:\\Users\\sripr\\genai\\flasky\\config.py",
+    "symbol_name": "init_app",
+    "type": "FunctionDef",
+    "imports": [
+      "os",
+      "logging",
+      "logging.handlers",
+      "logging",
+      "logging",
+      "logging",
+      "logging",
+      "logging",
+      "logging.handlers",
+      "werkzeug.middleware.proxy_fix",
+      "werkzeug.contrib.fixers"
+    ],
+    "embedding_text": "\nFile: C:\\Users\\sripr\\genai\\flasky\\config.py\nSymbol: init_app\nType: FunctionDef\nImports: os, logging, logging.handlers, logging, logging, logging, logging, logging, logging.handlers, werkzeug.middleware.proxy_fix, werkzeug.contrib.fixers\n\nCode:\ndef init_app(app):\n        pass\n"
+  },
+  {
+    "id": "92baafee5e2a3886032bfb187aaf8c58",
+    "file_path": "C:\\Users\\sripr\\genai\\flasky\\config.py",
+    "symbol_name": "init_app",
+    "type": "FunctionDef",
+    "imports": [
+      "os",
+      "logging",
+      "logging.handlers",
+      "logging",
+      "logging",
+      "logging",
+      "logging",
+      "logging",
+      "logging.handlers",
+      "werkzeug.middleware.proxy_fix",
+      "werkzeug.contrib.fixers"
+    ],
+    "embedding_text": "\nFile: C:\\Users\\sripr\\genai\\flasky\\config.py\nSymbol: init_app\nType: FunctionDef\nImports: os, logging, logging.handlers, logging, logging, logging, logging, logging, logging.handlers, werkzeug.middleware.proxy_fix, werkzeug.contrib.fixers\n\nCode:\ndef init_app(cls, app):\n        Config.init_app(app)\n\n        # email errors to the administrators\n        import logging\n        from logging.handlers import SMTPHandler\n        credentials = None\n        secure = None\n        if getattr(cls, 'MAIL_USERNAME', None) is not None:\n            credentials = (cls.MAIL_USERNAME, cls.MAIL_PASSWORD)\n            if getattr(cls, 'MAIL_USE_TLS', None):\n                secure = ()\n        mail_handler = SMTPHandler(\n            mailhost=(cls.MAIL_SERVER, cls.MAIL_PORT),\n            fromaddr=cls.FLASKY_MAIL_SENDER,\n            toaddrs=[cls.FLASKY_ADMIN],\n            subject=cls.FLASKY_MAIL_SUBJECT_PREFIX + ' Application Error',\n            credentials=credentials,\n            secure=secure)\n        mail_handler.setLevel(logging.ERROR)\n        app.logger.addHandler(mail_handler)\n"
+  },
+  {
+    "id": "92baafee5e2a3886032bfb187aaf8c58",
+    "file_path": "C:\\Users\\sripr\\genai\\flasky\\config.py",
+    "symbol_name": "init_app",
+    "type": "FunctionDef",
+    "imports": [
+      "os",
+      "logging",
+      "logging.handlers",
+      "logging",
+      "logging",
+      "logging",
+      "logging",
+      "logging",
+      "logging.handlers",
+      "werkzeug.middleware.proxy_fix",
+      "werkzeug.contrib.fixers"
+    ],
+    "embedding_text": "\nFile: C:\\Users\\sripr\\genai\\flasky\\config.py\nSymbol: init_app\nType: FunctionDef\nImports: os, logging, logging.handlers, logging, logging, logging, logging, logging, logging.handlers, werkzeug.middleware.proxy_fix, werkzeug.contrib.fixers\n\nCode:\ndef init_app(cls, app):\n        ProductionConfig.init_app(app)\n\n        # handle reverse proxy server headers\n        try:\n            from werkzeug.middleware.proxy_fix import ProxyFix\n        except ImportError:\n            from werkzeug.contrib.fixers import ProxyFix\n        app.wsgi_app = ProxyFix(app.wsgi_app)\n\n        # log to stderr\n        import logging\n        from logging import StreamHandler\n        file_handler = StreamHandler()\n        file_handler.setLevel(logging.INFO)\n        app.logger.addHandler(file_handler)\n"
+  },
+  {
+    "id": "92baafee5e2a3886032bfb187aaf8c58",
+    "file_path": "C:\\Users\\sripr\\genai\\flasky\\config.py",
+    "symbol_name": "init_app",
+    "type": "FunctionDef",
+    "imports": [
+      "os",
+      "logging",
+      "logging.handlers",
+      "logging",
+      "logging",
+      "logging",
+      "logging",
+      "logging",
+      "logging.handlers",
+      "werkzeug.middleware.proxy_fix",
+      "werkzeug.contrib.fixers"
+    ],
+    "embedding_text": "\nFile: C:\\Users\\sripr\\genai\\flasky\\config.py\nSymbol: init_app\nType: FunctionDef\nImports: os, logging, logging.handlers, logging, logging, logging, logging, logging, logging.handlers, werkzeug.middleware.proxy_fix, werkzeug.contrib.fixers\n\nCode:\ndef init_app(cls, app):\n        ProductionConfig.init_app(app)\n\n        # log to stderr\n        import logging\n        from logging import StreamHandler\n        file_handler = StreamHandler()\n        file_handler.setLevel(logging.INFO)\n        app.logger.addHandler(file_handler)\n"
+  },
+  {
+    "id": "92baafee5e2a3886032bfb187aaf8c58",
+    "file_path": "C:\\Users\\sripr\\genai\\flasky\\config.py",
+    "symbol_name": "init_app",
+    "type": "FunctionDef",
+    "imports": [
+      "os",
+      "logging",
+      "logging.handlers",
+      "logging",
+      "logging",
+      "logging",
+      "logging",
+      "logging",
+      "logging.handlers",
+      "werkzeug.middleware.proxy_fix",
+      "werkzeug.contrib.fixers"
+    ],
+    "embedding_text": "\nFile: C:\\Users\\sripr\\genai\\flasky\\config.py\nSymbol: init_app\nType: FunctionDef\nImports: os, logging, logging.handlers, logging, logging, logging, logging, logging, logging.handlers, werkzeug.middleware.proxy_fix, werkzeug.contrib.fixers\n\nCode:\ndef init_app(cls, app):\n        ProductionConfig.init_app(app)\n\n        # log to syslog\n        import logging\n        from logging.handlers import SysLogHandler\n        syslog_handler = SysLogHandler()\n        syslog_handler.setLevel(logging.INFO)\n        app.logger.addHandler(syslog_handler)\n"
+  },
+  {
+    "id": "7fa51738ccab1ad68d29bf43f7b665c0",
+    "file_path": "C:\\Users\\sripr\\genai\\flasky\\flasky.py",
+    "symbol_name": "make_shell_context",
+    "type": "FunctionDef",
+    "imports": [
+      "os",
+      "dotenv",
+      "sys",
+      "click",
+      "flask_migrate",
+      "app",
+      "app.models",
+      "coverage",
+      "unittest",
+      "werkzeug.contrib.profiler",
+      "subprocess"
+    ],
+    "embedding_text": "\nFile: C:\\Users\\sripr\\genai\\flasky\\flasky.py\nSymbol: make_shell_context\nType: FunctionDef\nImports: os, dotenv, sys, click, flask_migrate, app, app.models, coverage, unittest, werkzeug.contrib.profiler, subprocess\n\nCode:\ndef make_shell_context():\n    return dict(db=db, User=User, Follow=Follow, Role=Role,\n                Permission=Permission, Post=Post, Comment=Comment)\n"
+  },
+  {
+    "id": "e06b41fb7debbd7c03a2ae3ee21aea9a",
+    "file_path": "C:\\Users\\sripr\\genai\\flasky\\flasky.py",
+    "symbol_name": "test",
+    "type": "FunctionDef",
+    "imports": [
+      "os",
+      "dotenv",
+      "sys",
+      "click",
+      "flask_migrate",
+      "app",
+      "app.models",
+      "coverage",
+      "unittest",
+      "werkzeug.contrib.profiler",
+      "subprocess"
+    ],
+    "embedding_text": "\nFile: C:\\Users\\sripr\\genai\\flasky\\flasky.py\nSymbol: test\nType: FunctionDef\nImports: os, dotenv, sys, click, flask_migrate, app, app.models, coverage, unittest, werkzeug.contrib.profiler, subprocess\n\nCode:\ndef test(coverage, test_names):\n    \"\"\"Run the unit tests.\"\"\"\n    if coverage and not os.environ.get('FLASK_COVERAGE'):\n        import subprocess\n        os.environ['FLASK_COVERAGE'] = '1'\n        sys.exit(subprocess.call(sys.argv))\n\n    import unittest\n    if test_names:\n        tests = unittest.TestLoader().loadTestsFromNames(test_names)\n    else:\n        tests = unittest.TestLoader().discover('tests')\n    unittest.TextTestRunner(verbosity=2).run(tests)\n    if COV:\n        COV.stop()\n        COV.save()\n        print('Coverage Summary:')\n        COV.report()\n        basedir = os.path.abspath(os.path.dirname(__file__))\n        covdir = os.path.join(basedir, 'tmp/coverage')\n        COV.html_report(directory=covdir)\n        print('HTML version: file://%s/index.html' % covdir)\n        COV.erase()\n"
+  },
+  {
+    "id": "ea7b6a81b2fa24a9573f45fa53e1dfe9",
+    "file_path": "C:\\Users\\sripr\\genai\\flasky\\flasky.py",
+    "symbol_name": "profile",
+    "type": "FunctionDef",
+    "imports": [
+      "os",
+      "dotenv",
+      "sys",
+      "click",
+      "flask_migrate",
+      "app",
+      "app.models",
+      "coverage",
+      "unittest",
+      "werkzeug.contrib.profiler",
+      "subprocess"
+    ],
+    "embedding_text": "\nFile: C:\\Users\\sripr\\genai\\flasky\\flasky.py\nSymbol: profile\nType: FunctionDef\nImports: os, dotenv, sys, click, flask_migrate, app, app.models, coverage, unittest, werkzeug.contrib.profiler, subprocess\n\nCode:\ndef profile(length, profile_dir):\n    \"\"\"Start the application under the code profiler.\"\"\"\n    from werkzeug.contrib.profiler import ProfilerMiddleware\n    app.wsgi_app = ProfilerMiddleware(app.wsgi_app, restrictions=[length],\n                                      profile_dir=profile_dir)\n    app.run()\n"
+  },
+  {
+    "id": "68bd0827be4e3e1c68bf72ae32b515cc",
+    "file_path": "C:\\Users\\sripr\\genai\\flasky\\flasky.py",
+    "symbol_name": "deploy",
+    "type": "FunctionDef",
+    "imports": [
+      "os",
+      "dotenv",
+      "sys",
+      "click",
+      "flask_migrate",
+      "app",
+      "app.models",
+      "coverage",
+      "unittest",
+      "werkzeug.contrib.profiler",
+      "subprocess"
+    ],
+    "embedding_text": "\nFile: C:\\Users\\sripr\\genai\\flasky\\flasky.py\nSymbol: deploy\nType: FunctionDef\nImports: os, dotenv, sys, click, flask_migrate, app, app.models, coverage, unittest, werkzeug.contrib.profiler, subprocess\n\nCode:\ndef deploy():\n    \"\"\"Run deployment tasks.\"\"\"\n    # migrate database to latest revision\n    upgrade()\n\n    # create or update user roles\n    Role.insert_roles()\n\n    # ensure all users are following themselves\n    User.add_self_follows()\n"
+  },
+  {
+    "id": "6b19ae3f2df9eb22ecd424b40afe4ad8",
+    "file_path": "C:\\Users\\sripr\\genai\\flasky\\app\\decorators.py",
+    "symbol_name": "permission_required",
+    "type": "FunctionDef",
+    "imports": [
+      "functools",
+      "flask",
+      "flask_login",
+      "models"
+    ],
+    "embedding_text": "\nFile: C:\\Users\\sripr\\genai\\flasky\\app\\decorators.py\nSymbol: permission_required\nType: FunctionDef\nImports: functools, flask, flask_login, models\n\nCode:\ndef permission_required(permission):\n    def decorator(f):\n        @wraps(f)\n        def decorated_function(*args, **kwargs):\n            if not current_user.can(permission):\n                abort(403)\n            return f(*args, **kwargs)\n        return decorated_function\n    return decorator\n"
+  },
+  {
+    "id": "702aa7158202403a179e6e44828b5f0c",
+    "file_path": "C:\\Users\\sripr\\genai\\flasky\\app\\decorators.py",
+    "symbol_name": "admin_required",
+    "type": "FunctionDef",
+    "imports": [
+      "functools",
+      "flask",
+      "flask_login",
+      "models"
+    ],
+    "embedding_text": "\nFile: C:\\Users\\sripr\\genai\\flasky\\app\\decorators.py\nSymbol: admin_required\nType: FunctionDef\nImports: functools, flask, flask_login, models\n\nCode:\ndef admin_required(f):\n    return permission_required(Permission.ADMIN)(f)\n"
+  },
+  {
+    "id": "a3c40faaa087412af1639cec14e0a16b",
+    "file_path": "C:\\Users\\sripr\\genai\\flasky\\app\\decorators.py",
+    "symbol_name": "decorator",
+    "type": "FunctionDef",
+    "imports": [
+      "functools",
+      "flask",
+      "flask_login",
+      "models"
+    ],
+    "embedding_text": "\nFile: C:\\Users\\sripr\\genai\\flasky\\app\\decorators.py\nSymbol: decorator\nType: FunctionDef\nImports: functools, flask, flask_login, models\n\nCode:\ndef decorator(f):\n        @wraps(f)\n        def decorated_function(*args, **kwargs):\n            if not current_user.can(permission):\n                abort(403)\n            return f(*args, **kwargs)\n        return decorated_function\n"
+  },
+  {
+    "id": "981ff936649026f1bbc0b7fef6c371c3",
+    "file_path": "C:\\Users\\sripr\\genai\\flasky\\app\\decorators.py",
+    "symbol_name": "decorated_function",
+    "type": "FunctionDef",
+    "imports": [
+      "functools",
+      "flask",
+      "flask_login",
+      "models"
+    ],
+    "embedding_text": "\nFile: C:\\Users\\sripr\\genai\\flasky\\app\\decorators.py\nSymbol: decorated_function\nType: FunctionDef\nImports: functools, flask, flask_login, models\n\nCode:\ndef decorated_function(*args, **kwargs):\n            if not current_user.can(permission):\n                abort(403)\n            return f(*args, **kwargs)\n"
+  },
+  {
+    "id": "ea70b93249bb71fac92afee6931a702d",
+    "file_path": "C:\\Users\\sripr\\genai\\flasky\\app\\email.py",
+    "symbol_name": "send_async_email",
+    "type": "FunctionDef",
+    "imports": [
+      "threading",
+      "flask",
+      "flask_mail"
+    ],
+    "embedding_text": "\nFile: C:\\Users\\sripr\\genai\\flasky\\app\\email.py\nSymbol: send_async_email\nType: FunctionDef\nImports: threading, flask, flask_mail\n\nCode:\ndef send_async_email(app, msg):\n    with app.app_context():\n        mail.send(msg)\n"
+  },
+  {
+    "id": "82541fb7fccf3f5094a6eb1fd15501a9",
+    "file_path": "C:\\Users\\sripr\\genai\\flasky\\app\\email.py",
+    "symbol_name": "send_email",
+    "type": "FunctionDef",
+    "imports": [
+      "threading",
+      "flask",
+      "flask_mail"
+    ],
+    "embedding_text": "\nFile: C:\\Users\\sripr\\genai\\flasky\\app\\email.py\nSymbol: send_email\nType: FunctionDef\nImports: threading, flask, flask_mail\n\nCode:\ndef send_email(to, subject, template, **kwargs):\n    app = current_app._get_current_object()\n    msg = Message(app.config['FLASKY_MAIL_SUBJECT_PREFIX'] + ' ' + subject,\n                  sender=app.config['FLASKY_MAIL_SENDER'], recipients=[to])\n    msg.body = render_template(template + '.txt', **kwargs)\n    msg.html = render_template(template + '.html', **kwargs)\n    thr = Thread(target=send_async_email, args=[app, msg])\n    thr.start()\n    return thr\n"
+  },
+  {
+    "id": "b7189611f7545678b310876ec43267aa",
+    "file_path": "C:\\Users\\sripr\\genai\\flasky\\app\\exceptions.py",
+    "symbol_name": "ValidationError",
+    "type": "ClassDef",
+    "imports": [],
+    "embedding_text": "\nFile: C:\\Users\\sripr\\genai\\flasky\\app\\exceptions.py\nSymbol: ValidationError\nType: ClassDef\nImports: \n\nCode:\nclass ValidationError(ValueError):\n    pass\n"
+  },
+  {
+    "id": "325161675d81b8dbbbb82a9acc9ef5cc",
+    "file_path": "C:\\Users\\sripr\\genai\\flasky\\app\\fake.py",
+    "symbol_name": "users",
+    "type": "FunctionDef",
+    "imports": [
+      "random",
+      "sqlalchemy.exc",
+      "faker",
+      "models"
+    ],
+    "embedding_text": "\nFile: C:\\Users\\sripr\\genai\\flasky\\app\\fake.py\nSymbol: users\nType: FunctionDef\nImports: random, sqlalchemy.exc, faker, models\n\nCode:\ndef users(count=100):\n    fake = Faker()\n    i = 0\n    while i < count:\n        u = User(email=fake.email(),\n                 username=fake.user_name(),\n                 password='password',\n                 confirmed=True,\n                 name=fake.name(),\n                 location=fake.city(),\n                 about_me=fake.text(),\n                 member_since=fake.past_date())\n        db.session.add(u)\n        try:\n            db.session.commit()\n            i += 1\n        except IntegrityError:\n            db.session.rollback()\n"
+  },
+  {
+    "id": "3e6928a263dfcbc24fceea81daf607d0",
+    "file_path": "C:\\Users\\sripr\\genai\\flasky\\app\\fake.py",
+    "symbol_name": "posts",
+    "type": "FunctionDef",
+    "imports": [
+      "random",
+      "sqlalchemy.exc",
+      "faker",
+      "models"
+    ],
+    "embedding_text": "\nFile: C:\\Users\\sripr\\genai\\flasky\\app\\fake.py\nSymbol: posts\nType: FunctionDef\nImports: random, sqlalchemy.exc, faker, models\n\nCode:\ndef posts(count=100):\n    fake = Faker()\n    user_count = User.query.count()\n    for i in range(count):\n        u = User.query.offset(randint(0, user_count - 1)).first()\n        p = Post(body=fake.text(),\n                 timestamp=fake.past_date(),\n                 author=u)\n        db.session.add(p)\n    db.session.commit()\n"
+  },
+  {
+    "id": "3014605a2f2a1049526d9cb1676c1114",
+    "file_path": "C:\\Users\\sripr\\genai\\flasky\\app\\models.py",
+    "symbol_name": "Permission",
+    "type": "ClassDef",
+    "imports": [
+      "datetime",
+      "hashlib",
+      "werkzeug.security",
+      "itsdangerous",
+      "markdown",
+      "bleach",
+      "flask",
+      "flask_login",
+      "app.exceptions"
+    ],
+    "embedding_text": "\nFile: C:\\Users\\sripr\\genai\\flasky\\app\\models.py\nSymbol: Permission\nType: ClassDef\nImports: datetime, hashlib, werkzeug.security, itsdangerous, markdown, bleach, flask, flask_login, app.exceptions\n\nCode:\nclass Permission:\n    FOLLOW = 1\n    COMMENT = 2\n    WRITE = 4\n    MODERATE = 8\n    ADMIN = 16\n"
+  },
+  {
+    "id": "24d3dec5dbe2609c8bcf9f0956a008e2",
+    "file_path": "C:\\Users\\sripr\\genai\\flasky\\app\\models.py",
+    "symbol_name": "Role",
+    "type": "ClassDef",
+    "imports": [
+      "datetime",
+      "hashlib",
+      "werkzeug.security",
+      "itsdangerous",
+      "markdown",
+      "bleach",
+      "flask",
+      "flask_login",
+      "app.exceptions"
+    ],
+    "embedding_text": "\nFile: C:\\Users\\sripr\\genai\\flasky\\app\\models.py\nSymbol: Role\nType: ClassDef\nImports: datetime, hashlib, werkzeug.security, itsdangerous, markdown, bleach, flask, flask_login, app.exceptions\n\nCode:\nclass Role(db.Model):\n    __tablename__ = 'roles'\n    id = db.Column(db.Integer, primary_key=True)\n    name = db.Column(db.String(64), unique=True)\n    default = db.Column(db.Boolean, default=False, index=True)\n    permissions = db.Column(db.Integer)\n    users = db.relationship('User', backref='role', lazy='dynamic')\n\n    def __init__(self, **kwargs):\n        super(Role, self).__init__(**kwargs)\n        if self.permissions is None:\n            self.permissions = 0\n\n    @staticmethod\n    def insert_roles():\n        roles = {\n            'User': [Permission.FOLLOW, Permission.COMMENT, Permission.WRITE],\n            'Moderator': [Permission.FOLLOW, Permission.COMMENT,\n                          Permission.WRITE, Permission.MODERATE],\n            'Administrator': [Permission.FOLLOW, Permission.COMMENT,\n                              Permission.WRITE, Permission.MODERATE,\n                              Permission.ADMIN],\n        }\n        default_role = 'User'\n        for r in roles:\n            role = Role.query.filter_by(name=r).first()\n            if role is None:\n                role = Role(name=r)\n            role.reset_permissions()\n            for perm in roles[r]:\n                role.add_permission(perm)\n            role.default = (role.name == default_role)\n            db.session.add(role)\n        db.session.commit()\n\n    def add_permission(self, perm):\n        if not self.has_permission(perm):\n            self.permissions += perm\n\n    def remove_permission(self, perm):\n        if self.has_permission(perm):\n            self.permissions -= perm\n\n    def reset_permissions(self):\n        self.permissions = 0\n\n    def has_permission(self, perm):\n        return self.permissions & perm == perm\n\n    def __repr__(self):\n        return '<Role %r>' % self.name\n"
+  },
+  {
+    "id": "c9906d990c02f5ad898b533751654e47",
+    "file_path": "C:\\Users\\sripr\\genai\\flasky\\app\\models.py",
+    "symbol_name": "Follow",
+    "type": "ClassDef",
+    "imports": [
+      "datetime",
+      "hashlib",
+      "werkzeug.security",
+      "itsdangerous",
+      "markdown",
+      "bleach",
+      "flask",
+      "flask_login",
+      "app.exceptions"
+    ],
+    "embedding_text": "\nFile: C:\\Users\\sripr\\genai\\flasky\\app\\models.py\nSymbol: Follow\nType: ClassDef\nImports: datetime, hashlib, werkzeug.security, itsdangerous, markdown, bleach, flask, flask_login, app.exceptions\n\nCode:\nclass Follow(db.Model):\n    __tablename__ = 'follows'\n    follower_id = db.Column(db.Integer, db.ForeignKey('users.id'),\n                            primary_key=True)\n    followed_id = db.Column(db.Integer, db.ForeignKey('users.id'),\n                            primary_key=True)\n    timestamp = db.Column(db.DateTime, default=datetime.utcnow)\n"
+  },
+  {
+    "id": "b331169062549b473c9fb9306286f298",
+    "file_path": "C:\\Users\\sripr\\genai\\flasky\\app\\models.py",
+    "symbol_name": "User",
+    "type": "ClassDef",
+    "imports": [
+      "datetime",
+      "hashlib",
+      "werkzeug.security",
+      "itsdangerous",
+      "markdown",
+      "bleach",
+      "flask",
+      "flask_login",
+      "app.exceptions"
+    ],
+    "embedding_text": "\nFile: C:\\Users\\sripr\\genai\\flasky\\app\\models.py\nSymbol: User\nType: ClassDef\nImports: datetime, hashlib, werkzeug.security, itsdangerous, markdown, bleach, flask, flask_login, app.exceptions\n\nCode:\nclass User(UserMixin, db.Model):\n    __tablename__ = 'users'\n    id = db.Column(db.Integer, primary_key=True)\n    email = db.Column(db.String(64), unique=True, index=True)\n    username = db.Column(db.String(64), unique=True, index=True)\n    role_id = db.Column(db.Integer, db.ForeignKey('roles.id'))\n    password_hash = db.Column(db.String(128))\n    confirmed = db.Column(db.Boolean, default=False)\n    name = db.Column(db.String(64))\n    location = db.Column(db.String(64))\n    about_me = db.Column(db.Text())\n    member_since = db.Column(db.DateTime(), default=datetime.utcnow)\n    last_seen = db.Column(db.DateTime(), default=datetime.utcnow)\n    avatar_hash = db.Column(db.String(32))\n    posts = db.relationship('Post', backref='author', lazy='dynamic')\n    followed = db.relationship('Follow',\n                               foreign_keys=[Follow.follower_id],\n                               backref=db.backref('follower', lazy='joined'),\n                               lazy='dynamic',\n                               cascade='all, delete-orphan')\n    followers = db.relationship('Follow',\n                                foreign_keys=[Follow.followed_id],\n                                backref=db.backref('followed', lazy='joined'),\n                                lazy='dynamic',\n                                cascade='all, delete-orphan')\n    comments = db.relationship('Comment', backref='author', lazy='dynamic')\n\n    @staticmethod\n    def add_self_follows():\n        for user in User.query.all():\n            if not user.is_following(user):\n                user.follow(user)\n                db.session.add(user)\n                db.session.commit()\n\n    def __init__(self, **kwargs):\n        super(User, self).__init__(**kwargs)\n        if self.role is None:\n            if self.email == current_app.config['FLASKY_ADMIN']:\n                self.role = Role.query.filter_by(name='Administrator').first()\n            if self.role is None:\n                self.role = Role.query.filter_by(default=True).first()\n        if self.email is not None and self.avatar_hash is None:\n            self.avatar_hash = self.gravatar_hash()\n        self.follow(self)\n\n    @property\n    def password(self):\n        raise AttributeError('password is not a readable attribute')\n\n    @password.setter\n    def password(self, password):\n        self.password_hash = generate_password_hash(password)\n\n    def verify_password(self, password):\n        return check_password_hash(self.password_hash, password)\n\n    def generate_confirmation_token(self, expiration=3600):\n        s = Serializer(current_app.config['SECRET_KEY'], expiration)\n        return s.dumps({'confirm': self.id}).decode('utf-8')\n\n    def confirm(self, token):\n        s = Serializer(current_app.config['SECRET_KEY'])\n        try:\n            data = s.loads(token.encode('utf-8'))\n        except:\n            return False\n        if data.get('confirm') != self.id:\n            return False\n        self.confirmed = True\n        db.session.add(self)\n        return True\n\n    def generate_reset_token(self, expiration=3600):\n        s = Serializer(current_app.config['SECRET_KEY'], expiration)\n        return s.dumps({'reset': self.id}).decode('utf-8')\n\n    @staticmethod\n    def reset_password(token, new_password):\n        s = Serializer(current_app.config['SECRET_KEY'])\n        try:\n            data = s.loads(token.encode('utf-8'))\n        except:\n            return False\n        user = User.query.get(data.get('reset'))\n        if user is None:\n            return False\n        user.password = new_password\n        db.session.add(user)\n        return True\n\n    def generate_email_change_token(self, new_email, expiration=3600):\n        s = Serializer(current_app.config['SECRET_KEY'], expiration)\n        return s.dumps(\n            {'change_email': self.id, 'new_email': new_email}).decode('utf-8')\n\n    def change_email(self, token):\n        s = Serializer(current_app.config['SECRET_KEY'])\n        try:\n            data = s.loads(token.encode('utf-8'))\n        except:\n            return False\n        if data.get('change_email') != self.id:\n            return False\n        new_email = data.get('new_email')\n        if new_email is None:\n            return False\n        if self.query.filter_by(email=new_email).first() is not None:\n            return False\n        self.email = new_email\n        self.avatar_hash = self.gravatar_hash()\n        db.session.add(self)\n        return True\n\n    def can(self, perm):\n        return self.role is not None and self.role.has_permission(perm)\n\n    def is_administrator(self):\n        return self.can(Permission.ADMIN)\n\n    def ping(self):\n        self.last_seen = datetime.utcnow()\n        db.session.add(self)\n\n    def gravatar_hash(self):\n        return hashlib.md5(self.email.lower().encode('utf-8')).hexdigest()\n\n    def gravatar(self, size=100, default='identicon', rating='g'):\n        url = 'https://secure.gravatar.com/avatar'\n        hash = self.avatar_hash or self.gravatar_hash()\n        return '{url}/{hash}?s={size}&d={default}&r={rating}'.format(\n            url=url, hash=hash, size=size, default=default, rating=rating)\n\n    def follow(self, user):\n        if not self.is_following(user):\n            f = Follow(follower=self, followed=user)\n            db.session.add(f)\n\n    def unfollow(self, user):\n        f = self.followed.filter_by(followed_id=user.id).first()\n        if f:\n            db.session.delete(f)\n\n    def is_following(self, user):\n        if user.id is None:\n            return False\n        return self.followed.filter_by(\n            followed_id=user.id).first() is not None\n\n    def is_followed_by(self, user):\n        if user.id is None:\n            return False\n        return self.followers.filter_by(\n            follower_id=user.id).first() is not None\n\n    @property\n    def followed_posts(self):\n        return Post.query.join(Follow, Follow.followed_id == Post.author_id)\\\n            .filter(Follow.follower_id == self.id)\n\n    def to_json(self):\n        json_user = {\n            'url': url_for('api.get_user', id=self.id),\n            'username': self.username,\n            'member_since': self.member_since,\n            'last_seen': self.last_seen,\n            'posts_url': url_for('api.get_user_posts', id=self.id),\n            'followed_posts_url': url_for('api.get_user_followed_posts',\n                                          id=self.id),\n            'post_count': self.posts.count()\n        }\n        return json_user\n\n    def generate_auth_token(self, expiration):\n        s = Serializer(current_app.config['SECRET_KEY'],\n                       expires_in=expiration)\n        return s.dumps({'id': self.id}).decode('utf-8')\n\n    @staticmethod\n    def verify_auth_token(token):\n        s = Serializer(current_app.config['SECRET_KEY'])\n        try:\n            data = s.loads(token)\n        except:\n            return None\n        return User.query.get(data['id'])\n\n    def __repr__(self):\n        return '<User %r>' % self.username\n"
+  },
+  {
+    "id": "9dd81983d69ba04a6895621a671831eb",
+    "file_path": "C:\\Users\\sripr\\genai\\flasky\\app\\models.py",
+    "symbol_name": "AnonymousUser",
+    "type": "ClassDef",
+    "imports": [
+      "datetime",
+      "hashlib",
+      "werkzeug.security",
+      "itsdangerous",
+      "markdown",
+      "bleach",
+      "flask",
+      "flask_login",
+      "app.exceptions"
+    ],
+    "embedding_text": "\nFile: C:\\Users\\sripr\\genai\\flasky\\app\\models.py\nSymbol: AnonymousUser\nType: ClassDef\nImports: datetime, hashlib, werkzeug.security, itsdangerous, markdown, bleach, flask, flask_login, app.exceptions\n\nCode:\nclass AnonymousUser(AnonymousUserMixin):\n    def can(self, permissions):\n        return False\n\n    def is_administrator(self):\n        return False\n"
+  },
+  {
+    "id": "f5813381561600f6974c36f6411e2c06",
+    "file_path": "C:\\Users\\sripr\\genai\\flasky\\app\\models.py",
+    "symbol_name": "load_user",
+    "type": "FunctionDef",
+    "imports": [
+      "datetime",
+      "hashlib",
+      "werkzeug.security",
+      "itsdangerous",
+      "markdown",
+      "bleach",
+      "flask",
+      "flask_login",
+      "app.exceptions"
+    ],
+    "embedding_text": "\nFile: C:\\Users\\sripr\\genai\\flasky\\app\\models.py\nSymbol: load_user\nType: FunctionDef\nImports: datetime, hashlib, werkzeug.security, itsdangerous, markdown, bleach, flask, flask_login, app.exceptions\n\nCode:\ndef load_user(user_id):\n    return User.query.get(int(user_id))\n"
+  },
+  {
+    "id": "4b9c7c59f392e15194c831eece3c6c85",
+    "file_path": "C:\\Users\\sripr\\genai\\flasky\\app\\models.py",
+    "symbol_name": "Post",
+    "type": "ClassDef",
+    "imports": [
+      "datetime",
+      "hashlib",
+      "werkzeug.security",
+      "itsdangerous",
+      "markdown",
+      "bleach",
+      "flask",
+      "flask_login",
+      "app.exceptions"
+    ],
+    "embedding_text": "\nFile: C:\\Users\\sripr\\genai\\flasky\\app\\models.py\nSymbol: Post\nType: ClassDef\nImports: datetime, hashlib, werkzeug.security, itsdangerous, markdown, bleach, flask, flask_login, app.exceptions\n\nCode:\nclass Post(db.Model):\n    __tablename__ = 'posts'\n    id = db.Column(db.Integer, primary_key=True)\n    body = db.Column(db.Text)\n    body_html = db.Column(db.Text)\n    timestamp = db.Column(db.DateTime, index=True, default=datetime.utcnow)\n    author_id = db.Column(db.Integer, db.ForeignKey('users.id'))\n    comments = db.relationship('Comment', backref='post', lazy='dynamic')\n\n    @staticmethod\n    def on_changed_body(target, value, oldvalue, initiator):\n        allowed_tags = ['a', 'abbr', 'acronym', 'b', 'blockquote', 'code',\n                        'em', 'i', 'li', 'ol', 'pre', 'strong', 'ul',\n                        'h1', 'h2', 'h3', 'p']\n        target.body_html = bleach.linkify(bleach.clean(\n            markdown(value, output_format='html'),\n            tags=allowed_tags, strip=True))\n\n    def to_json(self):\n        json_post = {\n            'url': url_for('api.get_post', id=self.id),\n            'body': self.body,\n            'body_html': self.body_html,\n            'timestamp': self.timestamp,\n            'author_url': url_for('api.get_user', id=self.author_id),\n            'comments_url': url_for('api.get_post_comments', id=self.id),\n            'comment_count': self.comments.count()\n        }\n        return json_post\n\n    @staticmethod\n    def from_json(json_post):\n        body = json_post.get('body')\n        if body is None or body == '':\n            raise ValidationError('post does not have a body')\n        return Post(body=body)\n"
+  },
+  {
+    "id": "1f6aede8e4d303c270120d003ffe9545",
+    "file_path": "C:\\Users\\sripr\\genai\\flasky\\app\\models.py",
+    "symbol_name": "Comment",
+    "type": "ClassDef",
+    "imports": [
+      "datetime",
+      "hashlib",
+      "werkzeug.security",
+      "itsdangerous",
+      "markdown",
+      "bleach",
+      "flask",
+      "flask_login",
+      "app.exceptions"
+    ],
+    "embedding_text": "\nFile: C:\\Users\\sripr\\genai\\flasky\\app\\models.py\nSymbol: Comment\nType: ClassDef\nImports: datetime, hashlib, werkzeug.security, itsdangerous, markdown, bleach, flask, flask_login, app.exceptions\n\nCode:\nclass Comment(db.Model):\n    __tablename__ = 'comments'\n    id = db.Column(db.Integer, primary_key=True)\n    body = db.Column(db.Text)\n    body_html = db.Column(db.Text)\n    timestamp = db.Column(db.DateTime, index=True, default=datetime.utcnow)\n    disabled = db.Column(db.Boolean)\n    author_id = db.Column(db.Integer, db.ForeignKey('users.id'))\n    post_id = db.Column(db.Integer, db.ForeignKey('posts.id'))\n\n    @staticmethod\n    def on_changed_body(target, value, oldvalue, initiator):\n        allowed_tags = ['a', 'abbr', 'acronym', 'b', 'code', 'em', 'i',\n                        'strong']\n        target.body_html = bleach.linkify(bleach.clean(\n            markdown(value, output_format='html'),\n            tags=allowed_tags, strip=True))\n\n    def to_json(self):\n        json_comment = {\n            'url': url_for('api.get_comment', id=self.id),\n            'post_url': url_for('api.get_post', id=self.post_id),\n            'body': self.body,\n            'body_html': self.body_html,\n            'timestamp': self.timestamp,\n            'author_url': url_for('api.get_user', id=self.author_id),\n        }\n        return json_comment\n\n    @staticmethod\n    def from_json(json_comment):\n        body = json_comment.get('body')\n        if body is None or body == '':\n            raise ValidationError('comment does not have a body')\n        return Comment(body=body)\n"
+  },
+  {
+    "id": "07f07e28782ab395e99f2dbab6ca2e52",
+    "file_path": "C:\\Users\\sripr\\genai\\flasky\\app\\models.py",
+    "symbol_name": "__init__",
+    "type": "FunctionDef",
+    "imports": [
+      "datetime",
+      "hashlib",
+      "werkzeug.security",
+      "itsdangerous",
+      "markdown",
+      "bleach",
+      "flask",
+      "flask_login",
+      "app.exceptions"
+    ],
+    "embedding_text": "\nFile: C:\\Users\\sripr\\genai\\flasky\\app\\models.py\nSymbol: __init__\nType: FunctionDef\nImports: datetime, hashlib, werkzeug.security, itsdangerous, markdown, bleach, flask, flask_login, app.exceptions\n\nCode:\ndef __init__(self, **kwargs):\n        super(Role, self).__init__(**kwargs)\n        if self.permissions is None:\n            self.permissions = 0\n"
+  },
+  {
+    "id": "6c2293935845f65a89d83f4887a1e389",
+    "file_path": "C:\\Users\\sripr\\genai\\flasky\\app\\models.py",
+    "symbol_name": "insert_roles",
+    "type": "FunctionDef",
+    "imports": [
+      "datetime",
+      "hashlib",
+      "werkzeug.security",
+      "itsdangerous",
+      "markdown",
+      "bleach",
+      "flask",
+      "flask_login",
+      "app.exceptions"
+    ],
+    "embedding_text": "\nFile: C:\\Users\\sripr\\genai\\flasky\\app\\models.py\nSymbol: insert_roles\nType: FunctionDef\nImports: datetime, hashlib, werkzeug.security, itsdangerous, markdown, bleach, flask, flask_login, app.exceptions\n\nCode:\ndef insert_roles():\n        roles = {\n            'User': [Permission.FOLLOW, Permission.COMMENT, Permission.WRITE],\n            'Moderator': [Permission.FOLLOW, Permission.COMMENT,\n                          Permission.WRITE, Permission.MODERATE],\n            'Administrator': [Permission.FOLLOW, Permission.COMMENT,\n                              Permission.WRITE, Permission.MODERATE,\n                              Permission.ADMIN],\n        }\n        default_role = 'User'\n        for r in roles:\n            role = Role.query.filter_by(name=r).first()\n            if role is None:\n                role = Role(name=r)\n            role.reset_permissions()\n            for perm in roles[r]:\n                role.add_permission(perm)\n            role.default = (role.name == default_role)\n            db.session.add(role)\n        db.session.commit()\n"
+  },
+  {
+    "id": "3a26d845904ba38aa3673c534bbed557",
+    "file_path": "C:\\Users\\sripr\\genai\\flasky\\app\\models.py",
+    "symbol_name": "add_permission",
+    "type": "FunctionDef",
+    "imports": [
+      "datetime",
+      "hashlib",
+      "werkzeug.security",
+      "itsdangerous",
+      "markdown",
+      "bleach",
+      "flask",
+      "flask_login",
+      "app.exceptions"
+    ],
+    "embedding_text": "\nFile: C:\\Users\\sripr\\genai\\flasky\\app\\models.py\nSymbol: add_permission\nType: FunctionDef\nImports: datetime, hashlib, werkzeug.security, itsdangerous, markdown, bleach, flask, flask_login, app.exceptions\n\nCode:\ndef add_permission(self, perm):\n        if not self.has_permission(perm):\n            self.permissions += perm\n"
+  },
+  {
+    "id": "12360aea82375e653bfa4c095341697b",
+    "file_path": "C:\\Users\\sripr\\genai\\flasky\\app\\models.py",
+    "symbol_name": "remove_permission",
+    "type": "FunctionDef",
+    "imports": [
+      "datetime",
+      "hashlib",
+      "werkzeug.security",
+      "itsdangerous",
+      "markdown",
+      "bleach",
+      "flask",
+      "flask_login",
+      "app.exceptions"
+    ],
+    "embedding_text": "\nFile: C:\\Users\\sripr\\genai\\flasky\\app\\models.py\nSymbol: remove_permission\nType: FunctionDef\nImports: datetime, hashlib, werkzeug.security, itsdangerous, markdown, bleach, flask, flask_login, app.exceptions\n\nCode:\ndef remove_permission(self, perm):\n        if self.has_permission(perm):\n            self.permissions -= perm\n"
+  },
+  {
+    "id": "9b89beaace671f5eb34d6ba2897789ea",
+    "file_path": "C:\\Users\\sripr\\genai\\flasky\\app\\models.py",
+    "symbol_name": "reset_permissions",
+    "type": "FunctionDef",
+    "imports": [
+      "datetime",
+      "hashlib",
+      "werkzeug.security",
+      "itsdangerous",
+      "markdown",
+      "bleach",
+      "flask",
+      "flask_login",
+      "app.exceptions"
+    ],
+    "embedding_text": "\nFile: C:\\Users\\sripr\\genai\\flasky\\app\\models.py\nSymbol: reset_permissions\nType: FunctionDef\nImports: datetime, hashlib, werkzeug.security, itsdangerous, markdown, bleach, flask, flask_login, app.exceptions\n\nCode:\ndef reset_permissions(self):\n        self.permissions = 0\n"
+  },
+  {
+    "id": "0c3d42342430da8cba3fcbbbfc8a87c4",
+    "file_path": "C:\\Users\\sripr\\genai\\flasky\\app\\models.py",
+    "symbol_name": "has_permission",
+    "type": "FunctionDef",
+    "imports": [
+      "datetime",
+      "hashlib",
+      "werkzeug.security",
+      "itsdangerous",
+      "markdown",
+      "bleach",
+      "flask",
+      "flask_login",
+      "app.exceptions"
+    ],
+    "embedding_text": "\nFile: C:\\Users\\sripr\\genai\\flasky\\app\\models.py\nSymbol: has_permission\nType: FunctionDef\nImports: datetime, hashlib, werkzeug.security, itsdangerous, markdown, bleach, flask, flask_login, app.exceptions\n\nCode:\ndef has_permission(self, perm):\n        return self.permissions & perm == perm\n"
+  },
+  {
+    "id": "1829f20467c80be406e24ac2eea5e68e",
+    "file_path": "C:\\Users\\sripr\\genai\\flasky\\app\\models.py",
+    "symbol_name": "__repr__",
+    "type": "FunctionDef",
+    "imports": [
+      "datetime",
+      "hashlib",
+      "werkzeug.security",
+      "itsdangerous",
+      "markdown",
+      "bleach",
+      "flask",
+      "flask_login",
+      "app.exceptions"
+    ],
+    "embedding_text": "\nFile: C:\\Users\\sripr\\genai\\flasky\\app\\models.py\nSymbol: __repr__\nType: FunctionDef\nImports: datetime, hashlib, werkzeug.security, itsdangerous, markdown, bleach, flask, flask_login, app.exceptions\n\nCode:\ndef __repr__(self):\n        return '<Role %r>' % self.name\n"
+  },
+  {
+    "id": "8101f17bfaa2436b4e64af14a2fbe36b",
+    "file_path": "C:\\Users\\sripr\\genai\\flasky\\app\\models.py",
+    "symbol_name": "add_self_follows",
+    "type": "FunctionDef",
+    "imports": [
+      "datetime",
+      "hashlib",
+      "werkzeug.security",
+      "itsdangerous",
+      "markdown",
+      "bleach",
+      "flask",
+      "flask_login",
+      "app.exceptions"
+    ],
+    "embedding_text": "\nFile: C:\\Users\\sripr\\genai\\flasky\\app\\models.py\nSymbol: add_self_follows\nType: FunctionDef\nImports: datetime, hashlib, werkzeug.security, itsdangerous, markdown, bleach, flask, flask_login, app.exceptions\n\nCode:\ndef add_self_follows():\n        for user in User.query.all():\n            if not user.is_following(user):\n                user.follow(user)\n                db.session.add(user)\n                db.session.commit()\n"
+  },
+  {
+    "id": "07f07e28782ab395e99f2dbab6ca2e52",
+    "file_path": "C:\\Users\\sripr\\genai\\flasky\\app\\models.py",
+    "symbol_name": "__init__",
+    "type": "FunctionDef",
+    "imports": [
+      "datetime",
+      "hashlib",
+      "werkzeug.security",
+      "itsdangerous",
+      "markdown",
+      "bleach",
+      "flask",
+      "flask_login",
+      "app.exceptions"
+    ],
+    "embedding_text": "\nFile: C:\\Users\\sripr\\genai\\flasky\\app\\models.py\nSymbol: __init__\nType: FunctionDef\nImports: datetime, hashlib, werkzeug.security, itsdangerous, markdown, bleach, flask, flask_login, app.exceptions\n\nCode:\ndef __init__(self, **kwargs):\n        super(User, self).__init__(**kwargs)\n        if self.role is None:\n            if self.email == current_app.config['FLASKY_ADMIN']:\n                self.role = Role.query.filter_by(name='Administrator').first()\n            if self.role is None:\n                self.role = Role.query.filter_by(default=True).first()\n        if self.email is not None and self.avatar_hash is None:\n            self.avatar_hash = self.gravatar_hash()\n        self.follow(self)\n"
+  },
+  {
+    "id": "5052ae3dc5f96a8cd82b020b05bfe6e8",
+    "file_path": "C:\\Users\\sripr\\genai\\flasky\\app\\models.py",
+    "symbol_name": "password",
+    "type": "FunctionDef",
+    "imports": [
+      "datetime",
+      "hashlib",
+      "werkzeug.security",
+      "itsdangerous",
+      "markdown",
+      "bleach",
+      "flask",
+      "flask_login",
+      "app.exceptions"
+    ],
+    "embedding_text": "\nFile: C:\\Users\\sripr\\genai\\flasky\\app\\models.py\nSymbol: password\nType: FunctionDef\nImports: datetime, hashlib, werkzeug.security, itsdangerous, markdown, bleach, flask, flask_login, app.exceptions\n\nCode:\ndef password(self):\n        raise AttributeError('password is not a readable attribute')\n"
+  },
+  {
+    "id": "5052ae3dc5f96a8cd82b020b05bfe6e8",
+    "file_path": "C:\\Users\\sripr\\genai\\flasky\\app\\models.py",
+    "symbol_name": "password",
+    "type": "FunctionDef",
+    "imports": [
+      "datetime",
+      "hashlib",
+      "werkzeug.security",
+      "itsdangerous",
+      "markdown",
+      "bleach",
+      "flask",
+      "flask_login",
+      "app.exceptions"
+    ],
+    "embedding_text": "\nFile: C:\\Users\\sripr\\genai\\flasky\\app\\models.py\nSymbol: password\nType: FunctionDef\nImports: datetime, hashlib, werkzeug.security, itsdangerous, markdown, bleach, flask, flask_login, app.exceptions\n\nCode:\ndef password(self, password):\n        self.password_hash = generate_password_hash(password)\n"
+  },
+  {
+    "id": "b92c49fad6130ea7fe2b8af4f25ac039",
+    "file_path": "C:\\Users\\sripr\\genai\\flasky\\app\\models.py",
+    "symbol_name": "verify_password",
+    "type": "FunctionDef",
+    "imports": [
+      "datetime",
+      "hashlib",
+      "werkzeug.security",
+      "itsdangerous",
+      "markdown",
+      "bleach",
+      "flask",
+      "flask_login",
+      "app.exceptions"
+    ],
+    "embedding_text": "\nFile: C:\\Users\\sripr\\genai\\flasky\\app\\models.py\nSymbol: verify_password\nType: FunctionDef\nImports: datetime, hashlib, werkzeug.security, itsdangerous, markdown, bleach, flask, flask_login, app.exceptions\n\nCode:\ndef verify_password(self, password):\n        return check_password_hash(self.password_hash, password)\n"
+  },
+  {
+    "id": "6f51c9ca20ee88d737df278cbb143cc5",
+    "file_path": "C:\\Users\\sripr\\genai\\flasky\\app\\models.py",
+    "symbol_name": "generate_confirmation_token",
+    "type": "FunctionDef",
+    "imports": [
+      "datetime",
+      "hashlib",
+      "werkzeug.security",
+      "itsdangerous",
+      "markdown",
+      "bleach",
+      "flask",
+      "flask_login",
+      "app.exceptions"
+    ],
+    "embedding_text": "\nFile: C:\\Users\\sripr\\genai\\flasky\\app\\models.py\nSymbol: generate_confirmation_token\nType: FunctionDef\nImports: datetime, hashlib, werkzeug.security, itsdangerous, markdown, bleach, flask, flask_login, app.exceptions\n\nCode:\ndef generate_confirmation_token(self, expiration=3600):\n        s = Serializer(current_app.config['SECRET_KEY'], expiration)\n        return s.dumps({'confirm': self.id}).decode('utf-8')\n"
+  },
+  {
+    "id": "f059c427465103a008e3f61313f33865",
+    "file_path": "C:\\Users\\sripr\\genai\\flasky\\app\\models.py",
+    "symbol_name": "confirm",
+    "type": "FunctionDef",
+    "imports": [
+      "datetime",
+      "hashlib",
+      "werkzeug.security",
+      "itsdangerous",
+      "markdown",
+      "bleach",
+      "flask",
+      "flask_login",
+      "app.exceptions"
+    ],
+    "embedding_text": "\nFile: C:\\Users\\sripr\\genai\\flasky\\app\\models.py\nSymbol: confirm\nType: FunctionDef\nImports: datetime, hashlib, werkzeug.security, itsdangerous, markdown, bleach, flask, flask_login, app.exceptions\n\nCode:\ndef confirm(self, token):\n        s = Serializer(current_app.config['SECRET_KEY'])\n        try:\n            data = s.loads(token.encode('utf-8'))\n        except:\n            return False\n        if data.get('confirm') != self.id:\n            return False\n        self.confirmed = True\n        db.session.add(self)\n        return True\n"
+  },
+  {
+    "id": "919656a20fffae8a5cfbe212faf4e8ab",
+    "file_path": "C:\\Users\\sripr\\genai\\flasky\\app\\models.py",
+    "symbol_name": "generate_reset_token",
+    "type": "FunctionDef",
+    "imports": [
+      "datetime",
+      "hashlib",
+      "werkzeug.security",
+      "itsdangerous",
+      "markdown",
+      "bleach",
+      "flask",
+      "flask_login",
+      "app.exceptions"
+    ],
+    "embedding_text": "\nFile: C:\\Users\\sripr\\genai\\flasky\\app\\models.py\nSymbol: generate_reset_token\nType: FunctionDef\nImports: datetime, hashlib, werkzeug.security, itsdangerous, markdown, bleach, flask, flask_login, app.exceptions\n\nCode:\ndef generate_reset_token(self, expiration=3600):\n        s = Serializer(current_app.config['SECRET_KEY'], expiration)\n        return s.dumps({'reset': self.id}).decode('utf-8')\n"
+  },
+  {
+    "id": "377727d4207c4e17cdb7b0ca88857e7c",
+    "file_path": "C:\\Users\\sripr\\genai\\flasky\\app\\models.py",
+    "symbol_name": "reset_password",
+    "type": "FunctionDef",
+    "imports": [
+      "datetime",
+      "hashlib",
+      "werkzeug.security",
+      "itsdangerous",
+      "markdown",
+      "bleach",
+      "flask",
+      "flask_login",
+      "app.exceptions"
+    ],
+    "embedding_text": "\nFile: C:\\Users\\sripr\\genai\\flasky\\app\\models.py\nSymbol: reset_password\nType: FunctionDef\nImports: datetime, hashlib, werkzeug.security, itsdangerous, markdown, bleach, flask, flask_login, app.exceptions\n\nCode:\ndef reset_password(token, new_password):\n        s = Serializer(current_app.config['SECRET_KEY'])\n        try:\n            data = s.loads(token.encode('utf-8'))\n        except:\n            return False\n        user = User.query.get(data.get('reset'))\n        if user is None:\n            return False\n        user.password = new_password\n        db.session.add(user)\n        return True\n"
+  },
+  {
+    "id": "b50a7e47040b68b756029e07830520f4",
+    "file_path": "C:\\Users\\sripr\\genai\\flasky\\app\\models.py",
+    "symbol_name": "generate_email_change_token",
+    "type": "FunctionDef",
+    "imports": [
+      "datetime",
+      "hashlib",
+      "werkzeug.security",
+      "itsdangerous",
+      "markdown",
+      "bleach",
+      "flask",
+      "flask_login",
+      "app.exceptions"
+    ],
+    "embedding_text": "\nFile: C:\\Users\\sripr\\genai\\flasky\\app\\models.py\nSymbol: generate_email_change_token\nType: FunctionDef\nImports: datetime, hashlib, werkzeug.security, itsdangerous, markdown, bleach, flask, flask_login, app.exceptions\n\nCode:\ndef generate_email_change_token(self, new_email, expiration=3600):\n        s = Serializer(current_app.config['SECRET_KEY'], expiration)\n        return s.dumps(\n            {'change_email': self.id, 'new_email': new_email}).decode('utf-8')\n"
+  },
+  {
+    "id": "b859270acacba1b20b04834d8437bdfd",
+    "file_path": "C:\\Users\\sripr\\genai\\flasky\\app\\models.py",
+    "symbol_name": "change_email",
+    "type": "FunctionDef",
+    "imports": [
+      "datetime",
+      "hashlib",
+      "werkzeug.security",
+      "itsdangerous",
+      "markdown",
+      "bleach",
+      "flask",
+      "flask_login",
+      "app.exceptions"
+    ],
+    "embedding_text": "\nFile: C:\\Users\\sripr\\genai\\flasky\\app\\models.py\nSymbol: change_email\nType: FunctionDef\nImports: datetime, hashlib, werkzeug.security, itsdangerous, markdown, bleach, flask, flask_login, app.exceptions\n\nCode:\ndef change_email(self, token):\n        s = Serializer(current_app.config['SECRET_KEY'])\n        try:\n            data = s.loads(token.encode('utf-8'))\n        except:\n            return False\n        if data.get('change_email') != self.id:\n            return False\n        new_email = data.get('new_email')\n        if new_email is None:\n            return False\n        if self.query.filter_by(email=new_email).first() is not None:\n            return False\n        self.email = new_email\n        self.avatar_hash = self.gravatar_hash()\n        db.session.add(self)\n        return True\n"
+  },
+  {
+    "id": "4b7134471e5bf4d3d850d45170d7ea66",
+    "file_path": "C:\\Users\\sripr\\genai\\flasky\\app\\models.py",
+    "symbol_name": "can",
+    "type": "FunctionDef",
+    "imports": [
+      "datetime",
+      "hashlib",
+      "werkzeug.security",
+      "itsdangerous",
+      "markdown",
+      "bleach",
+      "flask",
+      "flask_login",
+      "app.exceptions"
+    ],
+    "embedding_text": "\nFile: C:\\Users\\sripr\\genai\\flasky\\app\\models.py\nSymbol: can\nType: FunctionDef\nImports: datetime, hashlib, werkzeug.security, itsdangerous, markdown, bleach, flask, flask_login, app.exceptions\n\nCode:\ndef can(self, perm):\n        return self.role is not None and self.role.has_permission(perm)\n"
+  },
+  {
+    "id": "9dff4ad31b1197cfe41b36a39b93b29a",
+    "file_path": "C:\\Users\\sripr\\genai\\flasky\\app\\models.py",
+    "symbol_name": "is_administrator",
+    "type": "FunctionDef",
+    "imports": [
+      "datetime",
+      "hashlib",
+      "werkzeug.security",
+      "itsdangerous",
+      "markdown",
+      "bleach",
+      "flask",
+      "flask_login",
+      "app.exceptions"
+    ],
+    "embedding_text": "\nFile: C:\\Users\\sripr\\genai\\flasky\\app\\models.py\nSymbol: is_administrator\nType: FunctionDef\nImports: datetime, hashlib, werkzeug.security, itsdangerous, markdown, bleach, flask, flask_login, app.exceptions\n\nCode:\ndef is_administrator(self):\n        return self.can(Permission.ADMIN)\n"
+  },
+  {
+    "id": "7b8f5f85b395ff74240584af68f64a22",
+    "file_path": "C:\\Users\\sripr\\genai\\flasky\\app\\models.py",
+    "symbol_name": "ping",
+    "type": "FunctionDef",
+    "imports": [
+      "datetime",
+      "hashlib",
+      "werkzeug.security",
+      "itsdangerous",
+      "markdown",
+      "bleach",
+      "flask",
+      "flask_login",
+      "app.exceptions"
+    ],
+    "embedding_text": "\nFile: C:\\Users\\sripr\\genai\\flasky\\app\\models.py\nSymbol: ping\nType: FunctionDef\nImports: datetime, hashlib, werkzeug.security, itsdangerous, markdown, bleach, flask, flask_login, app.exceptions\n\nCode:\ndef ping(self):\n        self.last_seen = datetime.utcnow()\n        db.session.add(self)\n"
+  },
+  {
+    "id": "268610e1eb77852355c2b17cc2b2d084",
+    "file_path": "C:\\Users\\sripr\\genai\\flasky\\app\\models.py",
+    "symbol_name": "gravatar_hash",
+    "type": "FunctionDef",
+    "imports": [
+      "datetime",
+      "hashlib",
+      "werkzeug.security",
+      "itsdangerous",
+      "markdown",
+      "bleach",
+      "flask",
+      "flask_login",
+      "app.exceptions"
+    ],
+    "embedding_text": "\nFile: C:\\Users\\sripr\\genai\\flasky\\app\\models.py\nSymbol: gravatar_hash\nType: FunctionDef\nImports: datetime, hashlib, werkzeug.security, itsdangerous, markdown, bleach, flask, flask_login, app.exceptions\n\nCode:\ndef gravatar_hash(self):\n        return hashlib.md5(self.email.lower().encode('utf-8')).hexdigest()\n"
+  },
+  {
+    "id": "7899024eab223984b92177cabd3f6189",
+    "file_path": "C:\\Users\\sripr\\genai\\flasky\\app\\models.py",
+    "symbol_name": "gravatar",
+    "type": "FunctionDef",
+    "imports": [
+      "datetime",
+      "hashlib",
+      "werkzeug.security",
+      "itsdangerous",
+      "markdown",
+      "bleach",
+      "flask",
+      "flask_login",
+      "app.exceptions"
+    ],
+    "embedding_text": "\nFile: C:\\Users\\sripr\\genai\\flasky\\app\\models.py\nSymbol: gravatar\nType: FunctionDef\nImports: datetime, hashlib, werkzeug.security, itsdangerous, markdown, bleach, flask, flask_login, app.exceptions\n\nCode:\ndef gravatar(self, size=100, default='identicon', rating='g'):\n        url = 'https://secure.gravatar.com/avatar'\n        hash = self.avatar_hash or self.gravatar_hash()\n        return '{url}/{hash}?s={size}&d={default}&r={rating}'.format(\n            url=url, hash=hash, size=size, default=default, rating=rating)\n"
+  },
+  {
+    "id": "638627490fa93e5aae1beca8e9528e63",
+    "file_path": "C:\\Users\\sripr\\genai\\flasky\\app\\models.py",
+    "symbol_name": "follow",
+    "type": "FunctionDef",
+    "imports": [
+      "datetime",
+      "hashlib",
+      "werkzeug.security",
+      "itsdangerous",
+      "markdown",
+      "bleach",
+      "flask",
+      "flask_login",
+      "app.exceptions"
+    ],
+    "embedding_text": "\nFile: C:\\Users\\sripr\\genai\\flasky\\app\\models.py\nSymbol: follow\nType: FunctionDef\nImports: datetime, hashlib, werkzeug.security, itsdangerous, markdown, bleach, flask, flask_login, app.exceptions\n\nCode:\ndef follow(self, user):\n        if not self.is_following(user):\n            f = Follow(follower=self, followed=user)\n            db.session.add(f)\n"
+  },
+  {
+    "id": "b924edd34ad6205e2f6f0de9bab329ef",
+    "file_path": "C:\\Users\\sripr\\genai\\flasky\\app\\models.py",
+    "symbol_name": "unfollow",
+    "type": "FunctionDef",
+    "imports": [
+      "datetime",
+      "hashlib",
+      "werkzeug.security",
+      "itsdangerous",
+      "markdown",
+      "bleach",
+      "flask",
+      "flask_login",
+      "app.exceptions"
+    ],
+    "embedding_text": "\nFile: C:\\Users\\sripr\\genai\\flasky\\app\\models.py\nSymbol: unfollow\nType: FunctionDef\nImports: datetime, hashlib, werkzeug.security, itsdangerous, markdown, bleach, flask, flask_login, app.exceptions\n\nCode:\ndef unfollow(self, user):\n        f = self.followed.filter_by(followed_id=user.id).first()\n        if f:\n            db.session.delete(f)\n"
+  },
+  {
+    "id": "133e4a9b28519dc88b0b1623720e99dc",
+    "file_path": "C:\\Users\\sripr\\genai\\flasky\\app\\models.py",
+    "symbol_name": "is_following",
+    "type": "FunctionDef",
+    "imports": [
+      "datetime",
+      "hashlib",
+      "werkzeug.security",
+      "itsdangerous",
+      "markdown",
+      "bleach",
+      "flask",
+      "flask_login",
+      "app.exceptions"
+    ],
+    "embedding_text": "\nFile: C:\\Users\\sripr\\genai\\flasky\\app\\models.py\nSymbol: is_following\nType: FunctionDef\nImports: datetime, hashlib, werkzeug.security, itsdangerous, markdown, bleach, flask, flask_login, app.exceptions\n\nCode:\ndef is_following(self, user):\n        if user.id is None:\n            return False\n        return self.followed.filter_by(\n            followed_id=user.id).first() is not None\n"
+  },
+  {
+    "id": "d38cc7c7f87f8a10fcea517ae762f2c7",
+    "file_path": "C:\\Users\\sripr\\genai\\flasky\\app\\models.py",
+    "symbol_name": "is_followed_by",
+    "type": "FunctionDef",
+    "imports": [
+      "datetime",
+      "hashlib",
+      "werkzeug.security",
+      "itsdangerous",
+      "markdown",
+      "bleach",
+      "flask",
+      "flask_login",
+      "app.exceptions"
+    ],
+    "embedding_text": "\nFile: C:\\Users\\sripr\\genai\\flasky\\app\\models.py\nSymbol: is_followed_by\nType: FunctionDef\nImports: datetime, hashlib, werkzeug.security, itsdangerous, markdown, bleach, flask, flask_login, app.exceptions\n\nCode:\ndef is_followed_by(self, user):\n        if user.id is None:\n            return False\n        return self.followers.filter_by(\n            follower_id=user.id).first() is not None\n"
+  },
+  {
+    "id": "2b193e5d661a15b5bace75e543a61e4a",
+    "file_path": "C:\\Users\\sripr\\genai\\flasky\\app\\models.py",
+    "symbol_name": "followed_posts",
+    "type": "FunctionDef",
+    "imports": [
+      "datetime",
+      "hashlib",
+      "werkzeug.security",
+      "itsdangerous",
+      "markdown",
+      "bleach",
+      "flask",
+      "flask_login",
+      "app.exceptions"
+    ],
+    "embedding_text": "\nFile: C:\\Users\\sripr\\genai\\flasky\\app\\models.py\nSymbol: followed_posts\nType: FunctionDef\nImports: datetime, hashlib, werkzeug.security, itsdangerous, markdown, bleach, flask, flask_login, app.exceptions\n\nCode:\ndef followed_posts(self):\n        return Post.query.join(Follow, Follow.followed_id == Post.author_id)\\\n            .filter(Follow.follower_id == self.id)\n"
+  },
+  {
+    "id": "dea75f43504bb3e6971611da77ef314b",
+    "file_path": "C:\\Users\\sripr\\genai\\flasky\\app\\models.py",
+    "symbol_name": "to_json",
+    "type": "FunctionDef",
+    "imports": [
+      "datetime",
+      "hashlib",
+      "werkzeug.security",
+      "itsdangerous",
+      "markdown",
+      "bleach",
+      "flask",
+      "flask_login",
+      "app.exceptions"
+    ],
+    "embedding_text": "\nFile: C:\\Users\\sripr\\genai\\flasky\\app\\models.py\nSymbol: to_json\nType: FunctionDef\nImports: datetime, hashlib, werkzeug.security, itsdangerous, markdown, bleach, flask, flask_login, app.exceptions\n\nCode:\ndef to_json(self):\n        json_user = {\n            'url': url_for('api.get_user', id=self.id),\n            'username': self.username,\n            'member_since': self.member_since,\n            'last_seen': self.last_seen,\n            'posts_url': url_for('api.get_user_posts', id=self.id),\n            'followed_posts_url': url_for('api.get_user_followed_posts',\n                                          id=self.id),\n            'post_count': self.posts.count()\n        }\n        return json_user\n"
+  },
+  {
+    "id": "87b93aea83f3a6427452d2a7cc4742e6",
+    "file_path": "C:\\Users\\sripr\\genai\\flasky\\app\\models.py",
+    "symbol_name": "generate_auth_token",
+    "type": "FunctionDef",
+    "imports": [
+      "datetime",
+      "hashlib",
+      "werkzeug.security",
+      "itsdangerous",
+      "markdown",
+      "bleach",
+      "flask",
+      "flask_login",
+      "app.exceptions"
+    ],
+    "embedding_text": "\nFile: C:\\Users\\sripr\\genai\\flasky\\app\\models.py\nSymbol: generate_auth_token\nType: FunctionDef\nImports: datetime, hashlib, werkzeug.security, itsdangerous, markdown, bleach, flask, flask_login, app.exceptions\n\nCode:\ndef generate_auth_token(self, expiration):\n        s = Serializer(current_app.config['SECRET_KEY'],\n                       expires_in=expiration)\n        return s.dumps({'id': self.id}).decode('utf-8')\n"
+  },
+  {
+    "id": "016453368604e53e6637f42df8d739f3",
+    "file_path": "C:\\Users\\sripr\\genai\\flasky\\app\\models.py",
+    "symbol_name": "verify_auth_token",
+    "type": "FunctionDef",
+    "imports": [
+      "datetime",
+      "hashlib",
+      "werkzeug.security",
+      "itsdangerous",
+      "markdown",
+      "bleach",
+      "flask",
+      "flask_login",
+      "app.exceptions"
+    ],
+    "embedding_text": "\nFile: C:\\Users\\sripr\\genai\\flasky\\app\\models.py\nSymbol: verify_auth_token\nType: FunctionDef\nImports: datetime, hashlib, werkzeug.security, itsdangerous, markdown, bleach, flask, flask_login, app.exceptions\n\nCode:\ndef verify_auth_token(token):\n        s = Serializer(current_app.config['SECRET_KEY'])\n        try:\n            data = s.loads(token)\n        except:\n            return None\n        return User.query.get(data['id'])\n"
+  },
+  {
+    "id": "1829f20467c80be406e24ac2eea5e68e",
+    "file_path": "C:\\Users\\sripr\\genai\\flasky\\app\\models.py",
+    "symbol_name": "__repr__",
+    "type": "FunctionDef",
+    "imports": [
+      "datetime",
+      "hashlib",
+      "werkzeug.security",
+      "itsdangerous",
+      "markdown",
+      "bleach",
+      "flask",
+      "flask_login",
+      "app.exceptions"
+    ],
+    "embedding_text": "\nFile: C:\\Users\\sripr\\genai\\flasky\\app\\models.py\nSymbol: __repr__\nType: FunctionDef\nImports: datetime, hashlib, werkzeug.security, itsdangerous, markdown, bleach, flask, flask_login, app.exceptions\n\nCode:\ndef __repr__(self):\n        return '<User %r>' % self.username\n"
+  },
+  {
+    "id": "4b7134471e5bf4d3d850d45170d7ea66",
+    "file_path": "C:\\Users\\sripr\\genai\\flasky\\app\\models.py",
+    "symbol_name": "can",
+    "type": "FunctionDef",
+    "imports": [
+      "datetime",
+      "hashlib",
+      "werkzeug.security",
+      "itsdangerous",
+      "markdown",
+      "bleach",
+      "flask",
+      "flask_login",
+      "app.exceptions"
+    ],
+    "embedding_text": "\nFile: C:\\Users\\sripr\\genai\\flasky\\app\\models.py\nSymbol: can\nType: FunctionDef\nImports: datetime, hashlib, werkzeug.security, itsdangerous, markdown, bleach, flask, flask_login, app.exceptions\n\nCode:\ndef can(self, permissions):\n        return False\n"
+  },
+  {
+    "id": "9dff4ad31b1197cfe41b36a39b93b29a",
+    "file_path": "C:\\Users\\sripr\\genai\\flasky\\app\\models.py",
+    "symbol_name": "is_administrator",
+    "type": "FunctionDef",
+    "imports": [
+      "datetime",
+      "hashlib",
+      "werkzeug.security",
+      "itsdangerous",
+      "markdown",
+      "bleach",
+      "flask",
+      "flask_login",
+      "app.exceptions"
+    ],
+    "embedding_text": "\nFile: C:\\Users\\sripr\\genai\\flasky\\app\\models.py\nSymbol: is_administrator\nType: FunctionDef\nImports: datetime, hashlib, werkzeug.security, itsdangerous, markdown, bleach, flask, flask_login, app.exceptions\n\nCode:\ndef is_administrator(self):\n        return False\n"
+  },
+  {
+    "id": "b01a1569abd6ceae965b213e9a6b2f07",
+    "file_path": "C:\\Users\\sripr\\genai\\flasky\\app\\models.py",
+    "symbol_name": "on_changed_body",
+    "type": "FunctionDef",
+    "imports": [
+      "datetime",
+      "hashlib",
+      "werkzeug.security",
+      "itsdangerous",
+      "markdown",
+      "bleach",
+      "flask",
+      "flask_login",
+      "app.exceptions"
+    ],
+    "embedding_text": "\nFile: C:\\Users\\sripr\\genai\\flasky\\app\\models.py\nSymbol: on_changed_body\nType: FunctionDef\nImports: datetime, hashlib, werkzeug.security, itsdangerous, markdown, bleach, flask, flask_login, app.exceptions\n\nCode:\ndef on_changed_body(target, value, oldvalue, initiator):\n        allowed_tags = ['a', 'abbr', 'acronym', 'b', 'blockquote', 'code',\n                        'em', 'i', 'li', 'ol', 'pre', 'strong', 'ul',\n                        'h1', 'h2', 'h3', 'p']\n        target.body_html = bleach.linkify(bleach.clean(\n            markdown(value, output_format='html'),\n            tags=allowed_tags, strip=True))\n"
+  },
+  {
+    "id": "dea75f43504bb3e6971611da77ef314b",
+    "file_path": "C:\\Users\\sripr\\genai\\flasky\\app\\models.py",
+    "symbol_name": "to_json",
+    "type": "FunctionDef",
+    "imports": [
+      "datetime",
+      "hashlib",
+      "werkzeug.security",
+      "itsdangerous",
+      "markdown",
+      "bleach",
+      "flask",
+      "flask_login",
+      "app.exceptions"
+    ],
+    "embedding_text": "\nFile: C:\\Users\\sripr\\genai\\flasky\\app\\models.py\nSymbol: to_json\nType: FunctionDef\nImports: datetime, hashlib, werkzeug.security, itsdangerous, markdown, bleach, flask, flask_login, app.exceptions\n\nCode:\ndef to_json(self):\n        json_post = {\n            'url': url_for('api.get_post', id=self.id),\n            'body': self.body,\n            'body_html': self.body_html,\n            'timestamp': self.timestamp,\n            'author_url': url_for('api.get_user', id=self.author_id),\n            'comments_url': url_for('api.get_post_comments', id=self.id),\n            'comment_count': self.comments.count()\n        }\n        return json_post\n"
+  },
+  {
+    "id": "f5d393cd8673406e1d290d3f35132069",
+    "file_path": "C:\\Users\\sripr\\genai\\flasky\\app\\models.py",
+    "symbol_name": "from_json",
+    "type": "FunctionDef",
+    "imports": [
+      "datetime",
+      "hashlib",
+      "werkzeug.security",
+      "itsdangerous",
+      "markdown",
+      "bleach",
+      "flask",
+      "flask_login",
+      "app.exceptions"
+    ],
+    "embedding_text": "\nFile: C:\\Users\\sripr\\genai\\flasky\\app\\models.py\nSymbol: from_json\nType: FunctionDef\nImports: datetime, hashlib, werkzeug.security, itsdangerous, markdown, bleach, flask, flask_login, app.exceptions\n\nCode:\ndef from_json(json_post):\n        body = json_post.get('body')\n        if body is None or body == '':\n            raise ValidationError('post does not have a body')\n        return Post(body=body)\n"
+  },
+  {
+    "id": "b01a1569abd6ceae965b213e9a6b2f07",
+    "file_path": "C:\\Users\\sripr\\genai\\flasky\\app\\models.py",
+    "symbol_name": "on_changed_body",
+    "type": "FunctionDef",
+    "imports": [
+      "datetime",
+      "hashlib",
+      "werkzeug.security",
+      "itsdangerous",
+      "markdown",
+      "bleach",
+      "flask",
+      "flask_login",
+      "app.exceptions"
+    ],
+    "embedding_text": "\nFile: C:\\Users\\sripr\\genai\\flasky\\app\\models.py\nSymbol: on_changed_body\nType: FunctionDef\nImports: datetime, hashlib, werkzeug.security, itsdangerous, markdown, bleach, flask, flask_login, app.exceptions\n\nCode:\ndef on_changed_body(target, value, oldvalue, initiator):\n        allowed_tags = ['a', 'abbr', 'acronym', 'b', 'code', 'em', 'i',\n                        'strong']\n        target.body_html = bleach.linkify(bleach.clean(\n            markdown(value, output_format='html'),\n            tags=allowed_tags, strip=True))\n"
+  },
+  {
+    "id": "dea75f43504bb3e6971611da77ef314b",
+    "file_path": "C:\\Users\\sripr\\genai\\flasky\\app\\models.py",
+    "symbol_name": "to_json",
+    "type": "FunctionDef",
+    "imports": [
+      "datetime",
+      "hashlib",
+      "werkzeug.security",
+      "itsdangerous",
+      "markdown",
+      "bleach",
+      "flask",
+      "flask_login",
+      "app.exceptions"
+    ],
+    "embedding_text": "\nFile: C:\\Users\\sripr\\genai\\flasky\\app\\models.py\nSymbol: to_json\nType: FunctionDef\nImports: datetime, hashlib, werkzeug.security, itsdangerous, markdown, bleach, flask, flask_login, app.exceptions\n\nCode:\ndef to_json(self):\n        json_comment = {\n            'url': url_for('api.get_comment', id=self.id),\n            'post_url': url_for('api.get_post', id=self.post_id),\n            'body': self.body,\n            'body_html': self.body_html,\n            'timestamp': self.timestamp,\n            'author_url': url_for('api.get_user', id=self.author_id),\n        }\n        return json_comment\n"
+  },
+  {
+    "id": "f5d393cd8673406e1d290d3f35132069",
+    "file_path": "C:\\Users\\sripr\\genai\\flasky\\app\\models.py",
+    "symbol_name": "from_json",
+    "type": "FunctionDef",
+    "imports": [
+      "datetime",
+      "hashlib",
+      "werkzeug.security",
+      "itsdangerous",
+      "markdown",
+      "bleach",
+      "flask",
+      "flask_login",
+      "app.exceptions"
+    ],
+    "embedding_text": "\nFile: C:\\Users\\sripr\\genai\\flasky\\app\\models.py\nSymbol: from_json\nType: FunctionDef\nImports: datetime, hashlib, werkzeug.security, itsdangerous, markdown, bleach, flask, flask_login, app.exceptions\n\nCode:\ndef from_json(json_comment):\n        body = json_comment.get('body')\n        if body is None or body == '':\n            raise ValidationError('comment does not have a body')\n        return Comment(body=body)\n"
+  },
+  {
+    "id": "dda7cef3523a95a5c6aca6b5d1cc99ec",
+    "file_path": "C:\\Users\\sripr\\genai\\flasky\\app\\__init__.py",
+    "symbol_name": "create_app",
+    "type": "FunctionDef",
+    "imports": [
+      "flask",
+      "flask_bootstrap",
+      "flask_mail",
+      "flask_moment",
+      "flask_sqlalchemy",
+      "flask_login",
+      "flask_pagedown",
+      "config",
+      "main",
+      "auth",
+      "api",
+      "flask_sslify"
+    ],
+    "embedding_text": "\nFile: C:\\Users\\sripr\\genai\\flasky\\app\\__init__.py\nSymbol: create_app\nType: FunctionDef\nImports: flask, flask_bootstrap, flask_mail, flask_moment, flask_sqlalchemy, flask_login, flask_pagedown, config, main, auth, api, flask_sslify\n\nCode:\ndef create_app(config_name):\n    app = Flask(__name__)\n    app.config.from_object(config[config_name])\n    config[config_name].init_app(app)\n\n    bootstrap.init_app(app)\n    mail.init_app(app)\n    moment.init_app(app)\n    db.init_app(app)\n    login_manager.init_app(app)\n    pagedown.init_app(app)\n\n    if app.config['SSL_REDIRECT']:\n        from flask_sslify import SSLify\n        sslify = SSLify(app)\n\n    from .main import main as main_blueprint\n    app.register_blueprint(main_blueprint)\n\n    from .auth import auth as auth_blueprint\n    app.register_blueprint(auth_blueprint, url_prefix='/auth')\n\n    from .api import api as api_blueprint\n    app.register_blueprint(api_blueprint, url_prefix='/api/v1')\n\n    return app\n"
+  },
+  {
+    "id": "78524b95732b8323d992da9e706d8019",
+    "file_path": "C:\\Users\\sripr\\genai\\flasky\\app\\api\\authentication.py",
+    "symbol_name": "verify_password",
+    "type": "FunctionDef",
+    "imports": [
+      "flask",
+      "flask_httpauth",
+      "models",
+      "errors"
+    ],
+    "embedding_text": "\nFile: C:\\Users\\sripr\\genai\\flasky\\app\\api\\authentication.py\nSymbol: verify_password\nType: FunctionDef\nImports: flask, flask_httpauth, models, errors\n\nCode:\ndef verify_password(email_or_token, password):\n    if email_or_token == '':\n        return False\n    if password == '':\n        g.current_user = User.verify_auth_token(email_or_token)\n        g.token_used = True\n        return g.current_user is not None\n    user = User.query.filter_by(email=email_or_token.lower()).first()\n    if not user:\n        return False\n    g.current_user = user\n    g.token_used = False\n    return user.verify_password(password)\n"
+  },
+  {
+    "id": "9bb8bba4654531c2b46a8787625d893d",
+    "file_path": "C:\\Users\\sripr\\genai\\flasky\\app\\api\\authentication.py",
+    "symbol_name": "auth_error",
+    "type": "FunctionDef",
+    "imports": [
+      "flask",
+      "flask_httpauth",
+      "models",
+      "errors"
+    ],
+    "embedding_text": "\nFile: C:\\Users\\sripr\\genai\\flasky\\app\\api\\authentication.py\nSymbol: auth_error\nType: FunctionDef\nImports: flask, flask_httpauth, models, errors\n\nCode:\ndef auth_error():\n    return unauthorized('Invalid credentials')\n"
+  },
+  {
+    "id": "682a9893fc8a7f4db6d9c45cb5ba2cc5",
+    "file_path": "C:\\Users\\sripr\\genai\\flasky\\app\\api\\authentication.py",
+    "symbol_name": "before_request",
+    "type": "FunctionDef",
+    "imports": [
+      "flask",
+      "flask_httpauth",
+      "models",
+      "errors"
+    ],
+    "embedding_text": "\nFile: C:\\Users\\sripr\\genai\\flasky\\app\\api\\authentication.py\nSymbol: before_request\nType: FunctionDef\nImports: flask, flask_httpauth, models, errors\n\nCode:\ndef before_request():\n    if not g.current_user.is_anonymous and \\\n            not g.current_user.confirmed:\n        return forbidden('Unconfirmed account')\n"
+  },
+  {
+    "id": "52dd7d32d271ce0f9f516297a94f7c81",
+    "file_path": "C:\\Users\\sripr\\genai\\flasky\\app\\api\\authentication.py",
+    "symbol_name": "get_token",
+    "type": "FunctionDef",
+    "imports": [
+      "flask",
+      "flask_httpauth",
+      "models",
+      "errors"
+    ],
+    "embedding_text": "\nFile: C:\\Users\\sripr\\genai\\flasky\\app\\api\\authentication.py\nSymbol: get_token\nType: FunctionDef\nImports: flask, flask_httpauth, models, errors\n\nCode:\ndef get_token():\n    if g.current_user.is_anonymous or g.token_used:\n        return unauthorized('Invalid credentials')\n    return jsonify({'token': g.current_user.generate_auth_token(\n        expiration=3600), 'expiration': 3600})\n"
+  },
+  {
+    "id": "05333c67e0c53d7cbb9e988d91541fd5",
+    "file_path": "C:\\Users\\sripr\\genai\\flasky\\app\\api\\comments.py",
+    "symbol_name": "get_comments",
+    "type": "FunctionDef",
+    "imports": [
+      "flask",
+      "models",
+      "decorators"
+    ],
+    "embedding_text": "\nFile: C:\\Users\\sripr\\genai\\flasky\\app\\api\\comments.py\nSymbol: get_comments\nType: FunctionDef\nImports: flask, models, decorators\n\nCode:\ndef get_comments():\n    page = request.args.get('page', 1, type=int)\n    pagination = Comment.query.order_by(Comment.timestamp.desc()).paginate(\n        page=page, per_page=current_app.config['FLASKY_COMMENTS_PER_PAGE'],\n        error_out=False)\n    comments = pagination.items\n    prev = None\n    if pagination.has_prev:\n        prev = url_for('api.get_comments', page=page-1)\n    next = None\n    if pagination.has_next:\n        next = url_for('api.get_comments', page=page+1)\n    return jsonify({\n        'comments': [comment.to_json() for comment in comments],\n        'prev': prev,\n        'next': next,\n        'count': pagination.total\n    })\n"
+  },
+  {
+    "id": "3cc3ff04e631bd2929fd033596c37e94",
+    "file_path": "C:\\Users\\sripr\\genai\\flasky\\app\\api\\comments.py",
+    "symbol_name": "get_comment",
+    "type": "FunctionDef",
+    "imports": [
+      "flask",
+      "models",
+      "decorators"
+    ],
+    "embedding_text": "\nFile: C:\\Users\\sripr\\genai\\flasky\\app\\api\\comments.py\nSymbol: get_comment\nType: FunctionDef\nImports: flask, models, decorators\n\nCode:\ndef get_comment(id):\n    comment = Comment.query.get_or_404(id)\n    return jsonify(comment.to_json())\n"
+  },
+  {
+    "id": "a980a5278559933f763f4fc8f5649103",
+    "file_path": "C:\\Users\\sripr\\genai\\flasky\\app\\api\\comments.py",
+    "symbol_name": "get_post_comments",
+    "type": "FunctionDef",
+    "imports": [
+      "flask",
+      "models",
+      "decorators"
+    ],
+    "embedding_text": "\nFile: C:\\Users\\sripr\\genai\\flasky\\app\\api\\comments.py\nSymbol: get_post_comments\nType: FunctionDef\nImports: flask, models, decorators\n\nCode:\ndef get_post_comments(id):\n    post = Post.query.get_or_404(id)\n    page = request.args.get('page', 1, type=int)\n    pagination = post.comments.order_by(Comment.timestamp.asc()).paginate(\n        page=page, per_page=current_app.config['FLASKY_COMMENTS_PER_PAGE'],\n        error_out=False)\n    comments = pagination.items\n    prev = None\n    if pagination.has_prev:\n        prev = url_for('api.get_post_comments', id=id, page=page-1)\n    next = None\n    if pagination.has_next:\n        next = url_for('api.get_post_comments', id=id, page=page+1)\n    return jsonify({\n        'comments': [comment.to_json() for comment in comments],\n        'prev': prev,\n        'next': next,\n        'count': pagination.total\n    })\n"
+  },
+  {
+    "id": "b571735c9b743a1b4437c675b9cff38d",
+    "file_path": "C:\\Users\\sripr\\genai\\flasky\\app\\api\\comments.py",
+    "symbol_name": "new_post_comment",
+    "type": "FunctionDef",
+    "imports": [
+      "flask",
+      "models",
+      "decorators"
+    ],
+    "embedding_text": "\nFile: C:\\Users\\sripr\\genai\\flasky\\app\\api\\comments.py\nSymbol: new_post_comment\nType: FunctionDef\nImports: flask, models, decorators\n\nCode:\ndef new_post_comment(id):\n    post = Post.query.get_or_404(id)\n    comment = Comment.from_json(request.json)\n    comment.author = g.current_user\n    comment.post = post\n    db.session.add(comment)\n    db.session.commit()\n    return jsonify(comment.to_json()), 201, \\\n        {'Location': url_for('api.get_comment', id=comment.id)}\n"
+  },
+  {
+    "id": "c620de465a762533c5760ada4df6a21f",
+    "file_path": "C:\\Users\\sripr\\genai\\flasky\\app\\api\\decorators.py",
+    "symbol_name": "permission_required",
+    "type": "FunctionDef",
+    "imports": [
+      "functools",
+      "flask",
+      "errors"
+    ],
+    "embedding_text": "\nFile: C:\\Users\\sripr\\genai\\flasky\\app\\api\\decorators.py\nSymbol: permission_required\nType: FunctionDef\nImports: functools, flask, errors\n\nCode:\ndef permission_required(permission):\n    def decorator(f):\n        @wraps(f)\n        def decorated_function(*args, **kwargs):\n            if not g.current_user.can(permission):\n                return forbidden('Insufficient permissions')\n            return f(*args, **kwargs)\n        return decorated_function\n    return decorator\n"
+  },
+  {
+    "id": "e5520bf9f422fb655052724b968ee2ce",
+    "file_path": "C:\\Users\\sripr\\genai\\flasky\\app\\api\\decorators.py",
+    "symbol_name": "decorator",
+    "type": "FunctionDef",
+    "imports": [
+      "functools",
+      "flask",
+      "errors"
+    ],
+    "embedding_text": "\nFile: C:\\Users\\sripr\\genai\\flasky\\app\\api\\decorators.py\nSymbol: decorator\nType: FunctionDef\nImports: functools, flask, errors\n\nCode:\ndef decorator(f):\n        @wraps(f)\n        def decorated_function(*args, **kwargs):\n            if not g.current_user.can(permission):\n                return forbidden('Insufficient permissions')\n            return f(*args, **kwargs)\n        return decorated_function\n"
+  },
+  {
+    "id": "6591fa156300cae20e29f5ea735ae50e",
+    "file_path": "C:\\Users\\sripr\\genai\\flasky\\app\\api\\decorators.py",
+    "symbol_name": "decorated_function",
+    "type": "FunctionDef",
+    "imports": [
+      "functools",
+      "flask",
+      "errors"
+    ],
+    "embedding_text": "\nFile: C:\\Users\\sripr\\genai\\flasky\\app\\api\\decorators.py\nSymbol: decorated_function\nType: FunctionDef\nImports: functools, flask, errors\n\nCode:\ndef decorated_function(*args, **kwargs):\n            if not g.current_user.can(permission):\n                return forbidden('Insufficient permissions')\n            return f(*args, **kwargs)\n"
+  },
+  {
+    "id": "c116625fcfa38215125ef07f2c5d10cb",
+    "file_path": "C:\\Users\\sripr\\genai\\flasky\\app\\api\\errors.py",
+    "symbol_name": "bad_request",
+    "type": "FunctionDef",
+    "imports": [
+      "flask",
+      "app.exceptions"
+    ],
+    "embedding_text": "\nFile: C:\\Users\\sripr\\genai\\flasky\\app\\api\\errors.py\nSymbol: bad_request\nType: FunctionDef\nImports: flask, app.exceptions\n\nCode:\ndef bad_request(message):\n    response = jsonify({'error': 'bad request', 'message': message})\n    response.status_code = 400\n    return response\n"
+  },
+  {
+    "id": "59ca11c887afb69d593a56c364c6e01a",
+    "file_path": "C:\\Users\\sripr\\genai\\flasky\\app\\api\\errors.py",
+    "symbol_name": "unauthorized",
+    "type": "FunctionDef",
+    "imports": [
+      "flask",
+      "app.exceptions"
+    ],
+    "embedding_text": "\nFile: C:\\Users\\sripr\\genai\\flasky\\app\\api\\errors.py\nSymbol: unauthorized\nType: FunctionDef\nImports: flask, app.exceptions\n\nCode:\ndef unauthorized(message):\n    response = jsonify({'error': 'unauthorized', 'message': message})\n    response.status_code = 401\n    return response\n"
+  },
+  {
+    "id": "e61c302c026d8b1ca9870604b9b40873",
+    "file_path": "C:\\Users\\sripr\\genai\\flasky\\app\\api\\errors.py",
+    "symbol_name": "forbidden",
+    "type": "FunctionDef",
+    "imports": [
+      "flask",
+      "app.exceptions"
+    ],
+    "embedding_text": "\nFile: C:\\Users\\sripr\\genai\\flasky\\app\\api\\errors.py\nSymbol: forbidden\nType: FunctionDef\nImports: flask, app.exceptions\n\nCode:\ndef forbidden(message):\n    response = jsonify({'error': 'forbidden', 'message': message})\n    response.status_code = 403\n    return response\n"
+  },
+  {
+    "id": "370a612653a6ca6fcdc84d2c326aa4a3",
+    "file_path": "C:\\Users\\sripr\\genai\\flasky\\app\\api\\errors.py",
+    "symbol_name": "validation_error",
+    "type": "FunctionDef",
+    "imports": [
+      "flask",
+      "app.exceptions"
+    ],
+    "embedding_text": "\nFile: C:\\Users\\sripr\\genai\\flasky\\app\\api\\errors.py\nSymbol: validation_error\nType: FunctionDef\nImports: flask, app.exceptions\n\nCode:\ndef validation_error(e):\n    return bad_request(e.args[0])\n"
+  },
+  {
+    "id": "fcdb5f7120d8c5ece7bb2c10e71342b1",
+    "file_path": "C:\\Users\\sripr\\genai\\flasky\\app\\api\\posts.py",
+    "symbol_name": "get_posts",
+    "type": "FunctionDef",
+    "imports": [
+      "flask",
+      "models",
+      "decorators",
+      "errors"
+    ],
+    "embedding_text": "\nFile: C:\\Users\\sripr\\genai\\flasky\\app\\api\\posts.py\nSymbol: get_posts\nType: FunctionDef\nImports: flask, models, decorators, errors\n\nCode:\ndef get_posts():\n    page = request.args.get('page', 1, type=int)\n    pagination = Post.query.paginate(\n        page=page, per_page=current_app.config['FLASKY_POSTS_PER_PAGE'],\n        error_out=False)\n    posts = pagination.items\n    prev = None\n    if pagination.has_prev:\n        prev = url_for('api.get_posts', page=page-1)\n    next = None\n    if pagination.has_next:\n        next = url_for('api.get_posts', page=page+1)\n    return jsonify({\n        'posts': [post.to_json() for post in posts],\n        'prev': prev,\n        'next': next,\n        'count': pagination.total\n    })\n"
+  },
+  {
+    "id": "0b1a104189731dbf12b5df0bcf5d8f6a",
+    "file_path": "C:\\Users\\sripr\\genai\\flasky\\app\\api\\posts.py",
+    "symbol_name": "get_post",
+    "type": "FunctionDef",
+    "imports": [
+      "flask",
+      "models",
+      "decorators",
+      "errors"
+    ],
+    "embedding_text": "\nFile: C:\\Users\\sripr\\genai\\flasky\\app\\api\\posts.py\nSymbol: get_post\nType: FunctionDef\nImports: flask, models, decorators, errors\n\nCode:\ndef get_post(id):\n    post = Post.query.get_or_404(id)\n    return jsonify(post.to_json())\n"
+  },
+  {
+    "id": "2077c2540fc990839451f7a7c29e6b23",
+    "file_path": "C:\\Users\\sripr\\genai\\flasky\\app\\api\\posts.py",
+    "symbol_name": "new_post",
+    "type": "FunctionDef",
+    "imports": [
+      "flask",
+      "models",
+      "decorators",
+      "errors"
+    ],
+    "embedding_text": "\nFile: C:\\Users\\sripr\\genai\\flasky\\app\\api\\posts.py\nSymbol: new_post\nType: FunctionDef\nImports: flask, models, decorators, errors\n\nCode:\ndef new_post():\n    post = Post.from_json(request.json)\n    post.author = g.current_user\n    db.session.add(post)\n    db.session.commit()\n    return jsonify(post.to_json()), 201, \\\n        {'Location': url_for('api.get_post', id=post.id)}\n"
+  },
+  {
+    "id": "da1849cefccc0334fcecb8ce250f6389",
+    "file_path": "C:\\Users\\sripr\\genai\\flasky\\app\\api\\posts.py",
+    "symbol_name": "edit_post",
+    "type": "FunctionDef",
+    "imports": [
+      "flask",
+      "models",
+      "decorators",
+      "errors"
+    ],
+    "embedding_text": "\nFile: C:\\Users\\sripr\\genai\\flasky\\app\\api\\posts.py\nSymbol: edit_post\nType: FunctionDef\nImports: flask, models, decorators, errors\n\nCode:\ndef edit_post(id):\n    post = Post.query.get_or_404(id)\n    if g.current_user != post.author and \\\n            not g.current_user.can(Permission.ADMIN):\n        return forbidden('Insufficient permissions')\n    post.body = request.json.get('body', post.body)\n    db.session.add(post)\n    db.session.commit()\n    return jsonify(post.to_json())\n"
+  },
+  {
+    "id": "25cb1c1fbdebe75ca0274f3f5e607c50",
+    "file_path": "C:\\Users\\sripr\\genai\\flasky\\app\\api\\users.py",
+    "symbol_name": "get_user",
+    "type": "FunctionDef",
+    "imports": [
+      "flask",
+      "models"
+    ],
+    "embedding_text": "\nFile: C:\\Users\\sripr\\genai\\flasky\\app\\api\\users.py\nSymbol: get_user\nType: FunctionDef\nImports: flask, models\n\nCode:\ndef get_user(id):\n    user = User.query.get_or_404(id)\n    return jsonify(user.to_json())\n"
+  },
+  {
+    "id": "a730ed9074b6236d7a83188f59dce3ca",
+    "file_path": "C:\\Users\\sripr\\genai\\flasky\\app\\api\\users.py",
+    "symbol_name": "get_user_posts",
+    "type": "FunctionDef",
+    "imports": [
+      "flask",
+      "models"
+    ],
+    "embedding_text": "\nFile: C:\\Users\\sripr\\genai\\flasky\\app\\api\\users.py\nSymbol: get_user_posts\nType: FunctionDef\nImports: flask, models\n\nCode:\ndef get_user_posts(id):\n    user = User.query.get_or_404(id)\n    page = request.args.get('page', 1, type=int)\n    pagination = user.posts.order_by(Post.timestamp.desc()).paginate(\n        page=page, per_page=current_app.config['FLASKY_POSTS_PER_PAGE'],\n        error_out=False)\n    posts = pagination.items\n    prev = None\n    if pagination.has_prev:\n        prev = url_for('api.get_user_posts', id=id, page=page-1)\n    next = None\n    if pagination.has_next:\n        next = url_for('api.get_user_posts', id=id, page=page+1)\n    return jsonify({\n        'posts': [post.to_json() for post in posts],\n        'prev': prev,\n        'next': next,\n        'count': pagination.total\n    })\n"
+  },
+  {
+    "id": "44c09041cdd6cb3ac9eece043858f52b",
+    "file_path": "C:\\Users\\sripr\\genai\\flasky\\app\\api\\users.py",
+    "symbol_name": "get_user_followed_posts",
+    "type": "FunctionDef",
+    "imports": [
+      "flask",
+      "models"
+    ],
+    "embedding_text": "\nFile: C:\\Users\\sripr\\genai\\flasky\\app\\api\\users.py\nSymbol: get_user_followed_posts\nType: FunctionDef\nImports: flask, models\n\nCode:\ndef get_user_followed_posts(id):\n    user = User.query.get_or_404(id)\n    page = request.args.get('page', 1, type=int)\n    pagination = user.followed_posts.order_by(Post.timestamp.desc()).paginate(\n        page=page, per_page=current_app.config['FLASKY_POSTS_PER_PAGE'],\n        error_out=False)\n    posts = pagination.items\n    prev = None\n    if pagination.has_prev:\n        prev = url_for('api.get_user_followed_posts', id=id, page=page-1)\n    next = None\n    if pagination.has_next:\n        next = url_for('api.get_user_followed_posts', id=id, page=page+1)\n    return jsonify({\n        'posts': [post.to_json() for post in posts],\n        'prev': prev,\n        'next': next,\n        'count': pagination.total\n    })\n"
+  },
+  {
+    "id": "bfc8dcab30965c2d6c693b494b0574f0",
+    "file_path": "C:\\Users\\sripr\\genai\\flasky\\app\\auth\\forms.py",
+    "symbol_name": "LoginForm",
+    "type": "ClassDef",
+    "imports": [
+      "flask_wtf",
+      "wtforms",
+      "wtforms.validators",
+      "wtforms",
+      "models"
+    ],
+    "embedding_text": "\nFile: C:\\Users\\sripr\\genai\\flasky\\app\\auth\\forms.py\nSymbol: LoginForm\nType: ClassDef\nImports: flask_wtf, wtforms, wtforms.validators, wtforms, models\n\nCode:\nclass LoginForm(FlaskForm):\n    email = StringField('Email', validators=[DataRequired(), Length(1, 64),\n                                             Email()])\n    password = PasswordField('Password', validators=[DataRequired()])\n    remember_me = BooleanField('Keep me logged in')\n    submit = SubmitField('Log In')\n"
+  },
+  {
+    "id": "7c5b3df9ccc3657e03f66881983d8764",
+    "file_path": "C:\\Users\\sripr\\genai\\flasky\\app\\auth\\forms.py",
+    "symbol_name": "RegistrationForm",
+    "type": "ClassDef",
+    "imports": [
+      "flask_wtf",
+      "wtforms",
+      "wtforms.validators",
+      "wtforms",
+      "models"
+    ],
+    "embedding_text": "\nFile: C:\\Users\\sripr\\genai\\flasky\\app\\auth\\forms.py\nSymbol: RegistrationForm\nType: ClassDef\nImports: flask_wtf, wtforms, wtforms.validators, wtforms, models\n\nCode:\nclass RegistrationForm(FlaskForm):\n    email = StringField('Email', validators=[DataRequired(), Length(1, 64),\n                                             Email()])\n    username = StringField('Username', validators=[\n        DataRequired(), Length(1, 64),\n        Regexp('^[A-Za-z][A-Za-z0-9_.]*$', 0,\n               'Usernames must have only letters, numbers, dots or '\n               'underscores')])\n    password = PasswordField('Password', validators=[\n        DataRequired(), EqualTo('password2', message='Passwords must match.')])\n    password2 = PasswordField('Confirm password', validators=[DataRequired()])\n    submit = SubmitField('Register')\n\n    def validate_email(self, field):\n        if User.query.filter_by(email=field.data.lower()).first():\n            raise ValidationError('Email already registered.')\n\n    def validate_username(self, field):\n        if User.query.filter_by(username=field.data).first():\n            raise ValidationError('Username already in use.')\n"
+  },
+  {
+    "id": "ae413ddea1a0b5354049804534fab790",
+    "file_path": "C:\\Users\\sripr\\genai\\flasky\\app\\auth\\forms.py",
+    "symbol_name": "ChangePasswordForm",
+    "type": "ClassDef",
+    "imports": [
+      "flask_wtf",
+      "wtforms",
+      "wtforms.validators",
+      "wtforms",
+      "models"
+    ],
+    "embedding_text": "\nFile: C:\\Users\\sripr\\genai\\flasky\\app\\auth\\forms.py\nSymbol: ChangePasswordForm\nType: ClassDef\nImports: flask_wtf, wtforms, wtforms.validators, wtforms, models\n\nCode:\nclass ChangePasswordForm(FlaskForm):\n    old_password = PasswordField('Old password', validators=[DataRequired()])\n    password = PasswordField('New password', validators=[\n        DataRequired(), EqualTo('password2', message='Passwords must match.')])\n    password2 = PasswordField('Confirm new password',\n                              validators=[DataRequired()])\n    submit = SubmitField('Update Password')\n"
+  },
+  {
+    "id": "d6fdcfdeeeeead1c8cf51c0e1704dc36",
+    "file_path": "C:\\Users\\sripr\\genai\\flasky\\app\\auth\\forms.py",
+    "symbol_name": "PasswordResetRequestForm",
+    "type": "ClassDef",
+    "imports": [
+      "flask_wtf",
+      "wtforms",
+      "wtforms.validators",
+      "wtforms",
+      "models"
+    ],
+    "embedding_text": "\nFile: C:\\Users\\sripr\\genai\\flasky\\app\\auth\\forms.py\nSymbol: PasswordResetRequestForm\nType: ClassDef\nImports: flask_wtf, wtforms, wtforms.validators, wtforms, models\n\nCode:\nclass PasswordResetRequestForm(FlaskForm):\n    email = StringField('Email', validators=[DataRequired(), Length(1, 64),\n                                             Email()])\n    submit = SubmitField('Reset Password')\n"
+  },
+  {
+    "id": "4828d49568aabc8924928a8b34aff08b",
+    "file_path": "C:\\Users\\sripr\\genai\\flasky\\app\\auth\\forms.py",
+    "symbol_name": "PasswordResetForm",
+    "type": "ClassDef",
+    "imports": [
+      "flask_wtf",
+      "wtforms",
+      "wtforms.validators",
+      "wtforms",
+      "models"
+    ],
+    "embedding_text": "\nFile: C:\\Users\\sripr\\genai\\flasky\\app\\auth\\forms.py\nSymbol: PasswordResetForm\nType: ClassDef\nImports: flask_wtf, wtforms, wtforms.validators, wtforms, models\n\nCode:\nclass PasswordResetForm(FlaskForm):\n    password = PasswordField('New Password', validators=[\n        DataRequired(), EqualTo('password2', message='Passwords must match')])\n    password2 = PasswordField('Confirm password', validators=[DataRequired()])\n    submit = SubmitField('Reset Password')\n"
+  },
+  {
+    "id": "486ede039d58a56284fd2c3a46b662a7",
+    "file_path": "C:\\Users\\sripr\\genai\\flasky\\app\\auth\\forms.py",
+    "symbol_name": "ChangeEmailForm",
+    "type": "ClassDef",
+    "imports": [
+      "flask_wtf",
+      "wtforms",
+      "wtforms.validators",
+      "wtforms",
+      "models"
+    ],
+    "embedding_text": "\nFile: C:\\Users\\sripr\\genai\\flasky\\app\\auth\\forms.py\nSymbol: ChangeEmailForm\nType: ClassDef\nImports: flask_wtf, wtforms, wtforms.validators, wtforms, models\n\nCode:\nclass ChangeEmailForm(FlaskForm):\n    email = StringField('New Email', validators=[DataRequired(), Length(1, 64),\n                                                 Email()])\n    password = PasswordField('Password', validators=[DataRequired()])\n    submit = SubmitField('Update Email Address')\n\n    def validate_email(self, field):\n        if User.query.filter_by(email=field.data.lower()).first():\n            raise ValidationError('Email already registered.')\n"
+  },
+  {
+    "id": "62fa273d077c01284eb6985864775fc2",
+    "file_path": "C:\\Users\\sripr\\genai\\flasky\\app\\auth\\forms.py",
+    "symbol_name": "validate_email",
+    "type": "FunctionDef",
+    "imports": [
+      "flask_wtf",
+      "wtforms",
+      "wtforms.validators",
+      "wtforms",
+      "models"
+    ],
+    "embedding_text": "\nFile: C:\\Users\\sripr\\genai\\flasky\\app\\auth\\forms.py\nSymbol: validate_email\nType: FunctionDef\nImports: flask_wtf, wtforms, wtforms.validators, wtforms, models\n\nCode:\ndef validate_email(self, field):\n        if User.query.filter_by(email=field.data.lower()).first():\n            raise ValidationError('Email already registered.')\n"
+  },
+  {
+    "id": "553a7e72217e8eb787a61bf812fd6890",
+    "file_path": "C:\\Users\\sripr\\genai\\flasky\\app\\auth\\forms.py",
+    "symbol_name": "validate_username",
+    "type": "FunctionDef",
+    "imports": [
+      "flask_wtf",
+      "wtforms",
+      "wtforms.validators",
+      "wtforms",
+      "models"
+    ],
+    "embedding_text": "\nFile: C:\\Users\\sripr\\genai\\flasky\\app\\auth\\forms.py\nSymbol: validate_username\nType: FunctionDef\nImports: flask_wtf, wtforms, wtforms.validators, wtforms, models\n\nCode:\ndef validate_username(self, field):\n        if User.query.filter_by(username=field.data).first():\n            raise ValidationError('Username already in use.')\n"
+  },
+  {
+    "id": "62fa273d077c01284eb6985864775fc2",
+    "file_path": "C:\\Users\\sripr\\genai\\flasky\\app\\auth\\forms.py",
+    "symbol_name": "validate_email",
+    "type": "FunctionDef",
+    "imports": [
+      "flask_wtf",
+      "wtforms",
+      "wtforms.validators",
+      "wtforms",
+      "models"
+    ],
+    "embedding_text": "\nFile: C:\\Users\\sripr\\genai\\flasky\\app\\auth\\forms.py\nSymbol: validate_email\nType: FunctionDef\nImports: flask_wtf, wtforms, wtforms.validators, wtforms, models\n\nCode:\ndef validate_email(self, field):\n        if User.query.filter_by(email=field.data.lower()).first():\n            raise ValidationError('Email already registered.')\n"
+  },
+  {
+    "id": "5320f91dd2901085d4c0e2a41afa2088",
+    "file_path": "C:\\Users\\sripr\\genai\\flasky\\app\\auth\\views.py",
+    "symbol_name": "before_request",
+    "type": "FunctionDef",
+    "imports": [
+      "flask",
+      "flask_login",
+      "models",
+      "email",
+      "forms"
+    ],
+    "embedding_text": "\nFile: C:\\Users\\sripr\\genai\\flasky\\app\\auth\\views.py\nSymbol: before_request\nType: FunctionDef\nImports: flask, flask_login, models, email, forms\n\nCode:\ndef before_request():\n    if current_user.is_authenticated:\n        current_user.ping()\n        if not current_user.confirmed \\\n                and request.endpoint \\\n                and request.blueprint != 'auth' \\\n                and request.endpoint != 'static':\n            return redirect(url_for('auth.unconfirmed'))\n"
+  },
+  {
+    "id": "65e7dfdf1f587dcdf61883338d507e0c",
+    "file_path": "C:\\Users\\sripr\\genai\\flasky\\app\\auth\\views.py",
+    "symbol_name": "unconfirmed",
+    "type": "FunctionDef",
+    "imports": [
+      "flask",
+      "flask_login",
+      "models",
+      "email",
+      "forms"
+    ],
+    "embedding_text": "\nFile: C:\\Users\\sripr\\genai\\flasky\\app\\auth\\views.py\nSymbol: unconfirmed\nType: FunctionDef\nImports: flask, flask_login, models, email, forms\n\nCode:\ndef unconfirmed():\n    if current_user.is_anonymous or current_user.confirmed:\n        return redirect(url_for('main.index'))\n    return render_template('auth/unconfirmed.html')\n"
+  },
+  {
+    "id": "9410679e00a858913eb67629ec00d4b9",
+    "file_path": "C:\\Users\\sripr\\genai\\flasky\\app\\auth\\views.py",
+    "symbol_name": "login",
+    "type": "FunctionDef",
+    "imports": [
+      "flask",
+      "flask_login",
+      "models",
+      "email",
+      "forms"
+    ],
+    "embedding_text": "\nFile: C:\\Users\\sripr\\genai\\flasky\\app\\auth\\views.py\nSymbol: login\nType: FunctionDef\nImports: flask, flask_login, models, email, forms\n\nCode:\ndef login():\n    form = LoginForm()\n    if form.validate_on_submit():\n        user = User.query.filter_by(email=form.email.data.lower()).first()\n        if user is not None and user.verify_password(form.password.data):\n            login_user(user, form.remember_me.data)\n            next = request.args.get('next')\n            if next is None or not next.startswith('/'):\n                next = url_for('main.index')\n            return redirect(next)\n        flash('Invalid email or password.')\n    return render_template('auth/login.html', form=form)\n"
+  },
+  {
+    "id": "3658db95e29231583b40169bf8df0e72",
+    "file_path": "C:\\Users\\sripr\\genai\\flasky\\app\\auth\\views.py",
+    "symbol_name": "logout",
+    "type": "FunctionDef",
+    "imports": [
+      "flask",
+      "flask_login",
+      "models",
+      "email",
+      "forms"
+    ],
+    "embedding_text": "\nFile: C:\\Users\\sripr\\genai\\flasky\\app\\auth\\views.py\nSymbol: logout\nType: FunctionDef\nImports: flask, flask_login, models, email, forms\n\nCode:\ndef logout():\n    logout_user()\n    flash('You have been logged out.')\n    return redirect(url_for('main.index'))\n"
+  },
+  {
+    "id": "8327676695cdc69b2b1cf7979fc3ff5a",
+    "file_path": "C:\\Users\\sripr\\genai\\flasky\\app\\auth\\views.py",
+    "symbol_name": "register",
+    "type": "FunctionDef",
+    "imports": [
+      "flask",
+      "flask_login",
+      "models",
+      "email",
+      "forms"
+    ],
+    "embedding_text": "\nFile: C:\\Users\\sripr\\genai\\flasky\\app\\auth\\views.py\nSymbol: register\nType: FunctionDef\nImports: flask, flask_login, models, email, forms\n\nCode:\ndef register():\n    form = RegistrationForm()\n    if form.validate_on_submit():\n        user = User(email=form.email.data.lower(),\n                    username=form.username.data,\n                    password=form.password.data)\n        db.session.add(user)\n        db.session.commit()\n        token = user.generate_confirmation_token()\n        send_email(user.email, 'Confirm Your Account',\n                   'auth/email/confirm', user=user, token=token)\n        flash('A confirmation email has been sent to you by email.')\n        return redirect(url_for('auth.login'))\n    return render_template('auth/register.html', form=form)\n"
+  },
+  {
+    "id": "492dd33b9f2580d8e0dd3fc5b6569a81",
+    "file_path": "C:\\Users\\sripr\\genai\\flasky\\app\\auth\\views.py",
+    "symbol_name": "confirm",
+    "type": "FunctionDef",
+    "imports": [
+      "flask",
+      "flask_login",
+      "models",
+      "email",
+      "forms"
+    ],
+    "embedding_text": "\nFile: C:\\Users\\sripr\\genai\\flasky\\app\\auth\\views.py\nSymbol: confirm\nType: FunctionDef\nImports: flask, flask_login, models, email, forms\n\nCode:\ndef confirm(token):\n    if current_user.confirmed:\n        return redirect(url_for('main.index'))\n    if current_user.confirm(token):\n        db.session.commit()\n        flash('You have confirmed your account. Thanks!')\n    else:\n        flash('The confirmation link is invalid or has expired.')\n    return redirect(url_for('main.index'))\n"
+  },
+  {
+    "id": "77a7e0538738abf76b14d75912530408",
+    "file_path": "C:\\Users\\sripr\\genai\\flasky\\app\\auth\\views.py",
+    "symbol_name": "resend_confirmation",
+    "type": "FunctionDef",
+    "imports": [
+      "flask",
+      "flask_login",
+      "models",
+      "email",
+      "forms"
+    ],
+    "embedding_text": "\nFile: C:\\Users\\sripr\\genai\\flasky\\app\\auth\\views.py\nSymbol: resend_confirmation\nType: FunctionDef\nImports: flask, flask_login, models, email, forms\n\nCode:\ndef resend_confirmation():\n    token = current_user.generate_confirmation_token()\n    send_email(current_user.email, 'Confirm Your Account',\n               'auth/email/confirm', user=current_user, token=token)\n    flash('A new confirmation email has been sent to you by email.')\n    return redirect(url_for('main.index'))\n"
+  },
+  {
+    "id": "405b1b6c0ebce9d1a78b29c388b54d44",
+    "file_path": "C:\\Users\\sripr\\genai\\flasky\\app\\auth\\views.py",
+    "symbol_name": "change_password",
+    "type": "FunctionDef",
+    "imports": [
+      "flask",
+      "flask_login",
+      "models",
+      "email",
+      "forms"
+    ],
+    "embedding_text": "\nFile: C:\\Users\\sripr\\genai\\flasky\\app\\auth\\views.py\nSymbol: change_password\nType: FunctionDef\nImports: flask, flask_login, models, email, forms\n\nCode:\ndef change_password():\n    form = ChangePasswordForm()\n    if form.validate_on_submit():\n        if current_user.verify_password(form.old_password.data):\n            current_user.password = form.password.data\n            db.session.add(current_user)\n            db.session.commit()\n            flash('Your password has been updated.')\n            return redirect(url_for('main.index'))\n        else:\n            flash('Invalid password.')\n    return render_template(\"auth/change_password.html\", form=form)\n"
+  },
+  {
+    "id": "b864651ceea1cb79b2da2e4fc619667a",
+    "file_path": "C:\\Users\\sripr\\genai\\flasky\\app\\auth\\views.py",
+    "symbol_name": "password_reset_request",
+    "type": "FunctionDef",
+    "imports": [
+      "flask",
+      "flask_login",
+      "models",
+      "email",
+      "forms"
+    ],
+    "embedding_text": "\nFile: C:\\Users\\sripr\\genai\\flasky\\app\\auth\\views.py\nSymbol: password_reset_request\nType: FunctionDef\nImports: flask, flask_login, models, email, forms\n\nCode:\ndef password_reset_request():\n    if not current_user.is_anonymous:\n        return redirect(url_for('main.index'))\n    form = PasswordResetRequestForm()\n    if form.validate_on_submit():\n        user = User.query.filter_by(email=form.email.data.lower()).first()\n        if user:\n            token = user.generate_reset_token()\n            send_email(user.email, 'Reset Your Password',\n                       'auth/email/reset_password',\n                       user=user, token=token)\n        flash('An email with instructions to reset your password has been '\n              'sent to you.')\n        return redirect(url_for('auth.login'))\n    return render_template('auth/reset_password.html', form=form)\n"
+  },
+  {
+    "id": "72a2972f4bc9fa7565607e52a6262bef",
+    "file_path": "C:\\Users\\sripr\\genai\\flasky\\app\\auth\\views.py",
+    "symbol_name": "password_reset",
+    "type": "FunctionDef",
+    "imports": [
+      "flask",
+      "flask_login",
+      "models",
+      "email",
+      "forms"
+    ],
+    "embedding_text": "\nFile: C:\\Users\\sripr\\genai\\flasky\\app\\auth\\views.py\nSymbol: password_reset\nType: FunctionDef\nImports: flask, flask_login, models, email, forms\n\nCode:\ndef password_reset(token):\n    if not current_user.is_anonymous:\n        return redirect(url_for('main.index'))\n    form = PasswordResetForm()\n    if form.validate_on_submit():\n        if User.reset_password(token, form.password.data):\n            db.session.commit()\n            flash('Your password has been updated.')\n            return redirect(url_for('auth.login'))\n        else:\n            return redirect(url_for('main.index'))\n    return render_template('auth/reset_password.html', form=form)\n"
+  },
+  {
+    "id": "56e733d515a9a2382691c259d6081105",
+    "file_path": "C:\\Users\\sripr\\genai\\flasky\\app\\auth\\views.py",
+    "symbol_name": "change_email_request",
+    "type": "FunctionDef",
+    "imports": [
+      "flask",
+      "flask_login",
+      "models",
+      "email",
+      "forms"
+    ],
+    "embedding_text": "\nFile: C:\\Users\\sripr\\genai\\flasky\\app\\auth\\views.py\nSymbol: change_email_request\nType: FunctionDef\nImports: flask, flask_login, models, email, forms\n\nCode:\ndef change_email_request():\n    form = ChangeEmailForm()\n    if form.validate_on_submit():\n        if current_user.verify_password(form.password.data):\n            new_email = form.email.data.lower()\n            token = current_user.generate_email_change_token(new_email)\n            send_email(new_email, 'Confirm your email address',\n                       'auth/email/change_email',\n                       user=current_user, token=token)\n            flash('An email with instructions to confirm your new email '\n                  'address has been sent to you.')\n            return redirect(url_for('main.index'))\n        else:\n            flash('Invalid email or password.')\n    return render_template(\"auth/change_email.html\", form=form)\n"
+  },
+  {
+    "id": "f1883ed47d0b183bbc9434d81bd6d1a1",
+    "file_path": "C:\\Users\\sripr\\genai\\flasky\\app\\auth\\views.py",
+    "symbol_name": "change_email",
+    "type": "FunctionDef",
+    "imports": [
+      "flask",
+      "flask_login",
+      "models",
+      "email",
+      "forms"
+    ],
+    "embedding_text": "\nFile: C:\\Users\\sripr\\genai\\flasky\\app\\auth\\views.py\nSymbol: change_email\nType: FunctionDef\nImports: flask, flask_login, models, email, forms\n\nCode:\ndef change_email(token):\n    if current_user.change_email(token):\n        db.session.commit()\n        flash('Your email address has been updated.')\n    else:\n        flash('Invalid request.')\n    return redirect(url_for('main.index'))\n"
+  },
+  {
+    "id": "facdb5f056f91250b4174e74d77275bc",
+    "file_path": "C:\\Users\\sripr\\genai\\flasky\\app\\main\\errors.py",
+    "symbol_name": "forbidden",
+    "type": "FunctionDef",
+    "imports": [
+      "flask"
+    ],
+    "embedding_text": "\nFile: C:\\Users\\sripr\\genai\\flasky\\app\\main\\errors.py\nSymbol: forbidden\nType: FunctionDef\nImports: flask\n\nCode:\ndef forbidden(e):\n    if request.accept_mimetypes.accept_json and \\\n            not request.accept_mimetypes.accept_html:\n        response = jsonify({'error': 'forbidden'})\n        response.status_code = 403\n        return response\n    return render_template('403.html'), 403\n"
+  },
+  {
+    "id": "d116c32abb6eb5c9de0348fd9992657e",
+    "file_path": "C:\\Users\\sripr\\genai\\flasky\\app\\main\\errors.py",
+    "symbol_name": "page_not_found",
+    "type": "FunctionDef",
+    "imports": [
+      "flask"
+    ],
+    "embedding_text": "\nFile: C:\\Users\\sripr\\genai\\flasky\\app\\main\\errors.py\nSymbol: page_not_found\nType: FunctionDef\nImports: flask\n\nCode:\ndef page_not_found(e):\n    if request.accept_mimetypes.accept_json and \\\n            not request.accept_mimetypes.accept_html:\n        response = jsonify({'error': 'not found'})\n        response.status_code = 404\n        return response\n    return render_template('404.html'), 404\n"
+  },
+  {
+    "id": "776f5eeb01b4c52c0e739a77966d33e3",
+    "file_path": "C:\\Users\\sripr\\genai\\flasky\\app\\main\\errors.py",
+    "symbol_name": "internal_server_error",
+    "type": "FunctionDef",
+    "imports": [
+      "flask"
+    ],
+    "embedding_text": "\nFile: C:\\Users\\sripr\\genai\\flasky\\app\\main\\errors.py\nSymbol: internal_server_error\nType: FunctionDef\nImports: flask\n\nCode:\ndef internal_server_error(e):\n    if request.accept_mimetypes.accept_json and \\\n            not request.accept_mimetypes.accept_html:\n        response = jsonify({'error': 'internal server error'})\n        response.status_code = 500\n        return response\n    return render_template('500.html'), 500\n"
+  },
+  {
+    "id": "a01a79ff210eb3217ed6d8deb448f7cc",
+    "file_path": "C:\\Users\\sripr\\genai\\flasky\\app\\main\\forms.py",
+    "symbol_name": "NameForm",
+    "type": "ClassDef",
+    "imports": [
+      "flask_wtf",
+      "wtforms",
+      "wtforms.validators",
+      "wtforms",
+      "flask_pagedown.fields",
+      "models"
+    ],
+    "embedding_text": "\nFile: C:\\Users\\sripr\\genai\\flasky\\app\\main\\forms.py\nSymbol: NameForm\nType: ClassDef\nImports: flask_wtf, wtforms, wtforms.validators, wtforms, flask_pagedown.fields, models\n\nCode:\nclass NameForm(FlaskForm):\n    name = StringField('What is your name?', validators=[DataRequired()])\n    submit = SubmitField('Submit')\n"
+  },
+  {
+    "id": "d98eecb03fa2513b3e1d15da2ebf1947",
+    "file_path": "C:\\Users\\sripr\\genai\\flasky\\app\\main\\forms.py",
+    "symbol_name": "EditProfileForm",
+    "type": "ClassDef",
+    "imports": [
+      "flask_wtf",
+      "wtforms",
+      "wtforms.validators",
+      "wtforms",
+      "flask_pagedown.fields",
+      "models"
+    ],
+    "embedding_text": "\nFile: C:\\Users\\sripr\\genai\\flasky\\app\\main\\forms.py\nSymbol: EditProfileForm\nType: ClassDef\nImports: flask_wtf, wtforms, wtforms.validators, wtforms, flask_pagedown.fields, models\n\nCode:\nclass EditProfileForm(FlaskForm):\n    name = StringField('Real name', validators=[Length(0, 64)])\n    location = StringField('Location', validators=[Length(0, 64)])\n    about_me = TextAreaField('About me')\n    submit = SubmitField('Submit')\n"
+  },
+  {
+    "id": "4dfae2d69c2bcdb75343d6aaafdebf5e",
+    "file_path": "C:\\Users\\sripr\\genai\\flasky\\app\\main\\forms.py",
+    "symbol_name": "EditProfileAdminForm",
+    "type": "ClassDef",
+    "imports": [
+      "flask_wtf",
+      "wtforms",
+      "wtforms.validators",
+      "wtforms",
+      "flask_pagedown.fields",
+      "models"
+    ],
+    "embedding_text": "\nFile: C:\\Users\\sripr\\genai\\flasky\\app\\main\\forms.py\nSymbol: EditProfileAdminForm\nType: ClassDef\nImports: flask_wtf, wtforms, wtforms.validators, wtforms, flask_pagedown.fields, models\n\nCode:\nclass EditProfileAdminForm(FlaskForm):\n    email = StringField('Email', validators=[DataRequired(), Length(1, 64),\n                                             Email()])\n    username = StringField('Username', validators=[\n        DataRequired(), Length(1, 64),\n        Regexp('^[A-Za-z][A-Za-z0-9_.]*$', 0,\n               'Usernames must have only letters, numbers, dots or '\n               'underscores')])\n    confirmed = BooleanField('Confirmed')\n    role = SelectField('Role', coerce=int)\n    name = StringField('Real name', validators=[Length(0, 64)])\n    location = StringField('Location', validators=[Length(0, 64)])\n    about_me = TextAreaField('About me')\n    submit = SubmitField('Submit')\n\n    def __init__(self, user, *args, **kwargs):\n        super(EditProfileAdminForm, self).__init__(*args, **kwargs)\n        self.role.choices = [(role.id, role.name)\n                             for role in Role.query.order_by(Role.name).all()]\n        self.user = user\n\n    def validate_email(self, field):\n        if field.data != self.user.email and \\\n                User.query.filter_by(email=field.data).first():\n            raise ValidationError('Email already registered.')\n\n    def validate_username(self, field):\n        if field.data != self.user.username and \\\n                User.query.filter_by(username=field.data).first():\n            raise ValidationError('Username already in use.')\n"
+  },
+  {
+    "id": "0e877484e9b6c542aab3498c306d2aed",
+    "file_path": "C:\\Users\\sripr\\genai\\flasky\\app\\main\\forms.py",
+    "symbol_name": "PostForm",
+    "type": "ClassDef",
+    "imports": [
+      "flask_wtf",
+      "wtforms",
+      "wtforms.validators",
+      "wtforms",
+      "flask_pagedown.fields",
+      "models"
+    ],
+    "embedding_text": "\nFile: C:\\Users\\sripr\\genai\\flasky\\app\\main\\forms.py\nSymbol: PostForm\nType: ClassDef\nImports: flask_wtf, wtforms, wtforms.validators, wtforms, flask_pagedown.fields, models\n\nCode:\nclass PostForm(FlaskForm):\n    body = PageDownField(\"What's on your mind?\", validators=[DataRequired()])\n    submit = SubmitField('Submit')\n"
+  },
+  {
+    "id": "0815f9aeed3c91c7143b2f138addeb75",
+    "file_path": "C:\\Users\\sripr\\genai\\flasky\\app\\main\\forms.py",
+    "symbol_name": "CommentForm",
+    "type": "ClassDef",
+    "imports": [
+      "flask_wtf",
+      "wtforms",
+      "wtforms.validators",
+      "wtforms",
+      "flask_pagedown.fields",
+      "models"
+    ],
+    "embedding_text": "\nFile: C:\\Users\\sripr\\genai\\flasky\\app\\main\\forms.py\nSymbol: CommentForm\nType: ClassDef\nImports: flask_wtf, wtforms, wtforms.validators, wtforms, flask_pagedown.fields, models\n\nCode:\nclass CommentForm(FlaskForm):\n    body = StringField('Enter your comment', validators=[DataRequired()])\n    submit = SubmitField('Submit')\n"
+  },
+  {
+    "id": "128065f77bbaa91e4bfff59a69d6a3c4",
+    "file_path": "C:\\Users\\sripr\\genai\\flasky\\app\\main\\forms.py",
+    "symbol_name": "__init__",
+    "type": "FunctionDef",
+    "imports": [
+      "flask_wtf",
+      "wtforms",
+      "wtforms.validators",
+      "wtforms",
+      "flask_pagedown.fields",
+      "models"
+    ],
+    "embedding_text": "\nFile: C:\\Users\\sripr\\genai\\flasky\\app\\main\\forms.py\nSymbol: __init__\nType: FunctionDef\nImports: flask_wtf, wtforms, wtforms.validators, wtforms, flask_pagedown.fields, models\n\nCode:\ndef __init__(self, user, *args, **kwargs):\n        super(EditProfileAdminForm, self).__init__(*args, **kwargs)\n        self.role.choices = [(role.id, role.name)\n                             for role in Role.query.order_by(Role.name).all()]\n        self.user = user\n"
+  },
+  {
+    "id": "564bf679832ebd77914c74992d93dfbe",
+    "file_path": "C:\\Users\\sripr\\genai\\flasky\\app\\main\\forms.py",
+    "symbol_name": "validate_email",
+    "type": "FunctionDef",
+    "imports": [
+      "flask_wtf",
+      "wtforms",
+      "wtforms.validators",
+      "wtforms",
+      "flask_pagedown.fields",
+      "models"
+    ],
+    "embedding_text": "\nFile: C:\\Users\\sripr\\genai\\flasky\\app\\main\\forms.py\nSymbol: validate_email\nType: FunctionDef\nImports: flask_wtf, wtforms, wtforms.validators, wtforms, flask_pagedown.fields, models\n\nCode:\ndef validate_email(self, field):\n        if field.data != self.user.email and \\\n                User.query.filter_by(email=field.data).first():\n            raise ValidationError('Email already registered.')\n"
+  },
+  {
+    "id": "42e9f43c32a6564abf4e4127e449b21d",
+    "file_path": "C:\\Users\\sripr\\genai\\flasky\\app\\main\\forms.py",
+    "symbol_name": "validate_username",
+    "type": "FunctionDef",
+    "imports": [
+      "flask_wtf",
+      "wtforms",
+      "wtforms.validators",
+      "wtforms",
+      "flask_pagedown.fields",
+      "models"
+    ],
+    "embedding_text": "\nFile: C:\\Users\\sripr\\genai\\flasky\\app\\main\\forms.py\nSymbol: validate_username\nType: FunctionDef\nImports: flask_wtf, wtforms, wtforms.validators, wtforms, flask_pagedown.fields, models\n\nCode:\ndef validate_username(self, field):\n        if field.data != self.user.username and \\\n                User.query.filter_by(username=field.data).first():\n            raise ValidationError('Username already in use.')\n"
+  },
+  {
+    "id": "2328ca0d5e4c4a02922557e85d7c8b67",
+    "file_path": "C:\\Users\\sripr\\genai\\flasky\\app\\main\\views.py",
+    "symbol_name": "after_request",
+    "type": "FunctionDef",
+    "imports": [
+      "flask",
+      "flask_login",
+      "flask_sqlalchemy",
+      "forms",
+      "models",
+      "decorators"
+    ],
+    "embedding_text": "\nFile: C:\\Users\\sripr\\genai\\flasky\\app\\main\\views.py\nSymbol: after_request\nType: FunctionDef\nImports: flask, flask_login, flask_sqlalchemy, forms, models, decorators\n\nCode:\ndef after_request(response):\n    for query in get_debug_queries():\n        if query.duration >= current_app.config['FLASKY_SLOW_DB_QUERY_TIME']:\n            current_app.logger.warning(\n                'Slow query: %s\\nParameters: %s\\nDuration: %fs\\nContext: %s\\n'\n                % (query.statement, query.parameters, query.duration,\n                   query.context))\n    return response\n"
+  },
+  {
+    "id": "56ab69005daf8339059017cfcab7eb84",
+    "file_path": "C:\\Users\\sripr\\genai\\flasky\\app\\main\\views.py",
+    "symbol_name": "server_shutdown",
+    "type": "FunctionDef",
+    "imports": [
+      "flask",
+      "flask_login",
+      "flask_sqlalchemy",
+      "forms",
+      "models",
+      "decorators"
+    ],
+    "embedding_text": "\nFile: C:\\Users\\sripr\\genai\\flasky\\app\\main\\views.py\nSymbol: server_shutdown\nType: FunctionDef\nImports: flask, flask_login, flask_sqlalchemy, forms, models, decorators\n\nCode:\ndef server_shutdown():\n    if not current_app.testing:\n        abort(404)\n    shutdown = request.environ.get('werkzeug.server.shutdown')\n    if not shutdown:\n        abort(500)\n    shutdown()\n    return 'Shutting down...'\n"
+  },
+  {
+    "id": "c14ba7b57cd0f824ec7782f13b1d9d0b",
+    "file_path": "C:\\Users\\sripr\\genai\\flasky\\app\\main\\views.py",
+    "symbol_name": "index",
+    "type": "FunctionDef",
+    "imports": [
+      "flask",
+      "flask_login",
+      "flask_sqlalchemy",
+      "forms",
+      "models",
+      "decorators"
+    ],
+    "embedding_text": "\nFile: C:\\Users\\sripr\\genai\\flasky\\app\\main\\views.py\nSymbol: index\nType: FunctionDef\nImports: flask, flask_login, flask_sqlalchemy, forms, models, decorators\n\nCode:\ndef index():\n    form = PostForm()\n    if current_user.can(Permission.WRITE) and form.validate_on_submit():\n        post = Post(body=form.body.data,\n                    author=current_user._get_current_object())\n        db.session.add(post)\n        db.session.commit()\n        return redirect(url_for('.index'))\n    page = request.args.get('page', 1, type=int)\n    show_followed = False\n    if current_user.is_authenticated:\n        show_followed = bool(request.cookies.get('show_followed', ''))\n    if show_followed:\n        query = current_user.followed_posts\n    else:\n        query = Post.query\n    pagination = query.order_by(Post.timestamp.desc()).paginate(\n        page=page, per_page=current_app.config['FLASKY_POSTS_PER_PAGE'],\n        error_out=False)\n    posts = pagination.items\n    return render_template('index.html', form=form, posts=posts,\n                           show_followed=show_followed, pagination=pagination)\n"
+  },
+  {
+    "id": "58dd7b33402081f2a241256649196797",
+    "file_path": "C:\\Users\\sripr\\genai\\flasky\\app\\main\\views.py",
+    "symbol_name": "user",
+    "type": "FunctionDef",
+    "imports": [
+      "flask",
+      "flask_login",
+      "flask_sqlalchemy",
+      "forms",
+      "models",
+      "decorators"
+    ],
+    "embedding_text": "\nFile: C:\\Users\\sripr\\genai\\flasky\\app\\main\\views.py\nSymbol: user\nType: FunctionDef\nImports: flask, flask_login, flask_sqlalchemy, forms, models, decorators\n\nCode:\ndef user(username):\n    user = User.query.filter_by(username=username).first_or_404()\n    page = request.args.get('page', 1, type=int)\n    pagination = user.posts.order_by(Post.timestamp.desc()).paginate(\n        page=page, per_page=current_app.config['FLASKY_POSTS_PER_PAGE'],\n        error_out=False)\n    posts = pagination.items\n    return render_template('user.html', user=user, posts=posts,\n                           pagination=pagination)\n"
+  },
+  {
+    "id": "fb391c9a09dde3ad9c1e14fbe5a699d0",
+    "file_path": "C:\\Users\\sripr\\genai\\flasky\\app\\main\\views.py",
+    "symbol_name": "edit_profile",
+    "type": "FunctionDef",
+    "imports": [
+      "flask",
+      "flask_login",
+      "flask_sqlalchemy",
+      "forms",
+      "models",
+      "decorators"
+    ],
+    "embedding_text": "\nFile: C:\\Users\\sripr\\genai\\flasky\\app\\main\\views.py\nSymbol: edit_profile\nType: FunctionDef\nImports: flask, flask_login, flask_sqlalchemy, forms, models, decorators\n\nCode:\ndef edit_profile():\n    form = EditProfileForm()\n    if form.validate_on_submit():\n        current_user.name = form.name.data\n        current_user.location = form.location.data\n        current_user.about_me = form.about_me.data\n        db.session.add(current_user._get_current_object())\n        db.session.commit()\n        flash('Your profile has been updated.')\n        return redirect(url_for('.user', username=current_user.username))\n    form.name.data = current_user.name\n    form.location.data = current_user.location\n    form.about_me.data = current_user.about_me\n    return render_template('edit_profile.html', form=form)\n"
+  },
+  {
+    "id": "5c1f990b24400f68d4d51ce2b42e8f9a",
+    "file_path": "C:\\Users\\sripr\\genai\\flasky\\app\\main\\views.py",
+    "symbol_name": "edit_profile_admin",
+    "type": "FunctionDef",
+    "imports": [
+      "flask",
+      "flask_login",
+      "flask_sqlalchemy",
+      "forms",
+      "models",
+      "decorators"
+    ],
+    "embedding_text": "\nFile: C:\\Users\\sripr\\genai\\flasky\\app\\main\\views.py\nSymbol: edit_profile_admin\nType: FunctionDef\nImports: flask, flask_login, flask_sqlalchemy, forms, models, decorators\n\nCode:\ndef edit_profile_admin(id):\n    user = User.query.get_or_404(id)\n    form = EditProfileAdminForm(user=user)\n    if form.validate_on_submit():\n        user.email = form.email.data\n        user.username = form.username.data\n        user.confirmed = form.confirmed.data\n        user.role = Role.query.get(form.role.data)\n        user.name = form.name.data\n        user.location = form.location.data\n        user.about_me = form.about_me.data\n        db.session.add(user)\n        db.session.commit()\n        flash('The profile has been updated.')\n        return redirect(url_for('.user', username=user.username))\n    form.email.data = user.email\n    form.username.data = user.username\n    form.confirmed.data = user.confirmed\n    form.role.data = user.role_id\n    form.name.data = user.name\n    form.location.data = user.location\n    form.about_me.data = user.about_me\n    return render_template('edit_profile.html', form=form, user=user)\n"
+  },
+  {
+    "id": "564526abbf892fe0ec7941b57ff9bd84",
+    "file_path": "C:\\Users\\sripr\\genai\\flasky\\app\\main\\views.py",
+    "symbol_name": "post",
+    "type": "FunctionDef",
+    "imports": [
+      "flask",
+      "flask_login",
+      "flask_sqlalchemy",
+      "forms",
+      "models",
+      "decorators"
+    ],
+    "embedding_text": "\nFile: C:\\Users\\sripr\\genai\\flasky\\app\\main\\views.py\nSymbol: post\nType: FunctionDef\nImports: flask, flask_login, flask_sqlalchemy, forms, models, decorators\n\nCode:\ndef post(id):\n    post = Post.query.get_or_404(id)\n    form = CommentForm()\n    if form.validate_on_submit():\n        comment = Comment(body=form.body.data,\n                          post=post,\n                          author=current_user._get_current_object())\n        db.session.add(comment)\n        db.session.commit()\n        flash('Your comment has been published.')\n        return redirect(url_for('.post', id=post.id, page=-1))\n    page = request.args.get('page', 1, type=int)\n    if page == -1:\n        page = (post.comments.count() - 1) // \\\n            current_app.config['FLASKY_COMMENTS_PER_PAGE'] + 1\n    pagination = post.comments.order_by(Comment.timestamp.asc()).paginate(\n        page=page, per_page=current_app.config['FLASKY_COMMENTS_PER_PAGE'],\n        error_out=False)\n    comments = pagination.items\n    return render_template('post.html', posts=[post], form=form,\n                           comments=comments, pagination=pagination)\n"
+  },
+  {
+    "id": "ca1373cac71e70b766f645679e8ff1f3",
+    "file_path": "C:\\Users\\sripr\\genai\\flasky\\app\\main\\views.py",
+    "symbol_name": "edit",
+    "type": "FunctionDef",
+    "imports": [
+      "flask",
+      "flask_login",
+      "flask_sqlalchemy",
+      "forms",
+      "models",
+      "decorators"
+    ],
+    "embedding_text": "\nFile: C:\\Users\\sripr\\genai\\flasky\\app\\main\\views.py\nSymbol: edit\nType: FunctionDef\nImports: flask, flask_login, flask_sqlalchemy, forms, models, decorators\n\nCode:\ndef edit(id):\n    post = Post.query.get_or_404(id)\n    if current_user != post.author and \\\n            not current_user.can(Permission.ADMIN):\n        abort(403)\n    form = PostForm()\n    if form.validate_on_submit():\n        post.body = form.body.data\n        db.session.add(post)\n        db.session.commit()\n        flash('The post has been updated.')\n        return redirect(url_for('.post', id=post.id))\n    form.body.data = post.body\n    return render_template('edit_post.html', form=form)\n"
+  },
+  {
+    "id": "a929e6558c91081a526519fc44c1ae88",
+    "file_path": "C:\\Users\\sripr\\genai\\flasky\\app\\main\\views.py",
+    "symbol_name": "follow",
+    "type": "FunctionDef",
+    "imports": [
+      "flask",
+      "flask_login",
+      "flask_sqlalchemy",
+      "forms",
+      "models",
+      "decorators"
+    ],
+    "embedding_text": "\nFile: C:\\Users\\sripr\\genai\\flasky\\app\\main\\views.py\nSymbol: follow\nType: FunctionDef\nImports: flask, flask_login, flask_sqlalchemy, forms, models, decorators\n\nCode:\ndef follow(username):\n    user = User.query.filter_by(username=username).first()\n    if user is None:\n        flash('Invalid user.')\n        return redirect(url_for('.index'))\n    if current_user.is_following(user):\n        flash('You are already following this user.')\n        return redirect(url_for('.user', username=username))\n    current_user.follow(user)\n    db.session.commit()\n    flash('You are now following %s.' % username)\n    return redirect(url_for('.user', username=username))\n"
+  },
+  {
+    "id": "7563fcade8b481a443f78e3ef1e4846e",
+    "file_path": "C:\\Users\\sripr\\genai\\flasky\\app\\main\\views.py",
+    "symbol_name": "unfollow",
+    "type": "FunctionDef",
+    "imports": [
+      "flask",
+      "flask_login",
+      "flask_sqlalchemy",
+      "forms",
+      "models",
+      "decorators"
+    ],
+    "embedding_text": "\nFile: C:\\Users\\sripr\\genai\\flasky\\app\\main\\views.py\nSymbol: unfollow\nType: FunctionDef\nImports: flask, flask_login, flask_sqlalchemy, forms, models, decorators\n\nCode:\ndef unfollow(username):\n    user = User.query.filter_by(username=username).first()\n    if user is None:\n        flash('Invalid user.')\n        return redirect(url_for('.index'))\n    if not current_user.is_following(user):\n        flash('You are not following this user.')\n        return redirect(url_for('.user', username=username))\n    current_user.unfollow(user)\n    db.session.commit()\n    flash('You are not following %s anymore.' % username)\n    return redirect(url_for('.user', username=username))\n"
+  },
+  {
+    "id": "d89f7ec768d92642405e760e2d0f799f",
+    "file_path": "C:\\Users\\sripr\\genai\\flasky\\app\\main\\views.py",
+    "symbol_name": "followers",
+    "type": "FunctionDef",
+    "imports": [
+      "flask",
+      "flask_login",
+      "flask_sqlalchemy",
+      "forms",
+      "models",
+      "decorators"
+    ],
+    "embedding_text": "\nFile: C:\\Users\\sripr\\genai\\flasky\\app\\main\\views.py\nSymbol: followers\nType: FunctionDef\nImports: flask, flask_login, flask_sqlalchemy, forms, models, decorators\n\nCode:\ndef followers(username):\n    user = User.query.filter_by(username=username).first()\n    if user is None:\n        flash('Invalid user.')\n        return redirect(url_for('.index'))\n    page = request.args.get('page', 1, type=int)\n    pagination = user.followers.paginate(\n        page=page, per_page=current_app.config['FLASKY_FOLLOWERS_PER_PAGE'],\n        error_out=False)\n    follows = [{'user': item.follower, 'timestamp': item.timestamp}\n               for item in pagination.items]\n    return render_template('followers.html', user=user, title=\"Followers of\",\n                           endpoint='.followers', pagination=pagination,\n                           follows=follows)\n"
+  },
+  {
+    "id": "63ed9678fe353b953b19f6cbe18649f4",
+    "file_path": "C:\\Users\\sripr\\genai\\flasky\\app\\main\\views.py",
+    "symbol_name": "followed_by",
+    "type": "FunctionDef",
+    "imports": [
+      "flask",
+      "flask_login",
+      "flask_sqlalchemy",
+      "forms",
+      "models",
+      "decorators"
+    ],
+    "embedding_text": "\nFile: C:\\Users\\sripr\\genai\\flasky\\app\\main\\views.py\nSymbol: followed_by\nType: FunctionDef\nImports: flask, flask_login, flask_sqlalchemy, forms, models, decorators\n\nCode:\ndef followed_by(username):\n    user = User.query.filter_by(username=username).first()\n    if user is None:\n        flash('Invalid user.')\n        return redirect(url_for('.index'))\n    page = request.args.get('page', 1, type=int)\n    pagination = user.followed.paginate(\n        page=page, per_page=current_app.config['FLASKY_FOLLOWERS_PER_PAGE'],\n        error_out=False)\n    follows = [{'user': item.followed, 'timestamp': item.timestamp}\n               for item in pagination.items]\n    return render_template('followers.html', user=user, title=\"Followed by\",\n                           endpoint='.followed_by', pagination=pagination,\n                           follows=follows)\n"
+  },
+  {
+    "id": "90bd3bfd8af0d1bed103114e0ebab6dd",
+    "file_path": "C:\\Users\\sripr\\genai\\flasky\\app\\main\\views.py",
+    "symbol_name": "show_all",
+    "type": "FunctionDef",
+    "imports": [
+      "flask",
+      "flask_login",
+      "flask_sqlalchemy",
+      "forms",
+      "models",
+      "decorators"
+    ],
+    "embedding_text": "\nFile: C:\\Users\\sripr\\genai\\flasky\\app\\main\\views.py\nSymbol: show_all\nType: FunctionDef\nImports: flask, flask_login, flask_sqlalchemy, forms, models, decorators\n\nCode:\ndef show_all():\n    resp = make_response(redirect(url_for('.index')))\n    resp.set_cookie('show_followed', '', max_age=30*24*60*60)\n    return resp\n"
+  },
+  {
+    "id": "2b9efa1f3a7d924a1e0fd86b1d3766db",
+    "file_path": "C:\\Users\\sripr\\genai\\flasky\\app\\main\\views.py",
+    "symbol_name": "show_followed",
+    "type": "FunctionDef",
+    "imports": [
+      "flask",
+      "flask_login",
+      "flask_sqlalchemy",
+      "forms",
+      "models",
+      "decorators"
+    ],
+    "embedding_text": "\nFile: C:\\Users\\sripr\\genai\\flasky\\app\\main\\views.py\nSymbol: show_followed\nType: FunctionDef\nImports: flask, flask_login, flask_sqlalchemy, forms, models, decorators\n\nCode:\ndef show_followed():\n    resp = make_response(redirect(url_for('.index')))\n    resp.set_cookie('show_followed', '1', max_age=30*24*60*60)\n    return resp\n"
+  },
+  {
+    "id": "e394e8503207015df34012295038cef2",
+    "file_path": "C:\\Users\\sripr\\genai\\flasky\\app\\main\\views.py",
+    "symbol_name": "moderate",
+    "type": "FunctionDef",
+    "imports": [
+      "flask",
+      "flask_login",
+      "flask_sqlalchemy",
+      "forms",
+      "models",
+      "decorators"
+    ],
+    "embedding_text": "\nFile: C:\\Users\\sripr\\genai\\flasky\\app\\main\\views.py\nSymbol: moderate\nType: FunctionDef\nImports: flask, flask_login, flask_sqlalchemy, forms, models, decorators\n\nCode:\ndef moderate():\n    page = request.args.get('page', 1, type=int)\n    pagination = Comment.query.order_by(Comment.timestamp.desc()).paginate(\n        page=page, per_page=current_app.config['FLASKY_COMMENTS_PER_PAGE'],\n        error_out=False)\n    comments = pagination.items\n    return render_template('moderate.html', comments=comments,\n                           pagination=pagination, page=page)\n"
+  },
+  {
+    "id": "2bd720083dc143d7075a876eca6a1962",
+    "file_path": "C:\\Users\\sripr\\genai\\flasky\\app\\main\\views.py",
+    "symbol_name": "moderate_enable",
+    "type": "FunctionDef",
+    "imports": [
+      "flask",
+      "flask_login",
+      "flask_sqlalchemy",
+      "forms",
+      "models",
+      "decorators"
+    ],
+    "embedding_text": "\nFile: C:\\Users\\sripr\\genai\\flasky\\app\\main\\views.py\nSymbol: moderate_enable\nType: FunctionDef\nImports: flask, flask_login, flask_sqlalchemy, forms, models, decorators\n\nCode:\ndef moderate_enable(id):\n    comment = Comment.query.get_or_404(id)\n    comment.disabled = False\n    db.session.add(comment)\n    db.session.commit()\n    return redirect(url_for('.moderate',\n                            page=request.args.get('page', 1, type=int)))\n"
+  },
+  {
+    "id": "755dda0c8811cf66a9d8f5679b83e893",
+    "file_path": "C:\\Users\\sripr\\genai\\flasky\\app\\main\\views.py",
+    "symbol_name": "moderate_disable",
+    "type": "FunctionDef",
+    "imports": [
+      "flask",
+      "flask_login",
+      "flask_sqlalchemy",
+      "forms",
+      "models",
+      "decorators"
+    ],
+    "embedding_text": "\nFile: C:\\Users\\sripr\\genai\\flasky\\app\\main\\views.py\nSymbol: moderate_disable\nType: FunctionDef\nImports: flask, flask_login, flask_sqlalchemy, forms, models, decorators\n\nCode:\ndef moderate_disable(id):\n    comment = Comment.query.get_or_404(id)\n    comment.disabled = True\n    db.session.add(comment)\n    db.session.commit()\n    return redirect(url_for('.moderate',\n                            page=request.args.get('page', 1, type=int)))\n"
+  },
+  {
+    "id": "4e706e98da61b2f65a98c554bb8c43a2",
+    "file_path": "C:\\Users\\sripr\\genai\\flasky\\app\\main\\__init__.py",
+    "symbol_name": "inject_permissions",
+    "type": "FunctionDef",
+    "imports": [
+      "flask",
+      "models"
+    ],
+    "embedding_text": "\nFile: C:\\Users\\sripr\\genai\\flasky\\app\\main\\__init__.py\nSymbol: inject_permissions\nType: FunctionDef\nImports: flask, models\n\nCode:\ndef inject_permissions():\n    return dict(Permission=Permission)\n"
+  }
+]

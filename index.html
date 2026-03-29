@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generative Code Intelligence</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg-base: #0a0b10;
+            --bg-card: rgba(20, 22, 32, 0.6);
+            --bg-glass: rgba(30, 32, 48, 0.4);
+            --border-glass: rgba(255, 255, 255, 0.08);
+            --accent-primary: #8a2be2;
+            --accent-glow: rgba(138, 43, 226, 0.5);
+            --accent-secondary: #00d2ff;
+            --text-main: #e2e4f0;
+            --text-muted: #8b92a5;
+            --font-ui: 'Inter', sans-serif;
+            --font-code: 'JetBrains Mono', monospace;
+        }
+
+        body {
+            background-color: var(--bg-base);
+            color: var(--text-main);
+            font-family: var(--font-ui);
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background-image:
+                radial-gradient(circle at 15% 50%, rgba(138, 43, 226, 0.15), transparent 25%),
+                radial-gradient(circle at 85% 30%, rgba(0, 210, 255, 0.15), transparent 25%);
+            background-attachment: fixed;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 1rem;
+            width: 100%;
+            box-sizing: border-box;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 3rem;
+            animation: fadeInDown 0.8s ease-out;
+        }
+
+        h1 {
+            font-size: 2.8rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(90deg, #fff, var(--accent-secondary), var(--accent-primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        p.subtitle {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+        }
+
+        .search-container {
+            position: relative;
+            max-width: 800px;
+            width: 100%;
+            margin: 0 auto 3rem;
+            animation: fadeInUp 0.8s ease-out;
+            z-index: 10;
+        }
+
+        .search-box {
+            display: flex;
+            align-items: center;
+            background: var(--bg-glass);
+            border: 1px solid var(--border-glass);
+            border-radius: 24px;
+            padding: 0.75rem 0.75rem 0.75rem 1.5rem;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+        }
+
+        .search-box:focus-within {
+            border-color: rgba(138, 43, 226, 0.6);
+            box-shadow: 0 0 25px var(--accent-glow), 0 8px 32px rgba(0, 0, 0, 0.4);
+        }
+
+        .search-input {
+            flex-grow: 1;
+            background: transparent;
+            border: none;
+            color: var(--text-main);
+            font-size: 1.25rem;
+            padding: 0.5rem;
+            font-family: var(--font-ui);
+            outline: none;
+        }
+
+        .search-input:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .search-input::placeholder {
+            color: rgba(139, 146, 165, 0.6);
+        }
+
+        .search-btn {
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            border: none;
+            color: white;
+            padding: 0.8rem 2rem;
+            border-radius: 999px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .search-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 210, 255, 0.4);
+            filter: brightness(1.1);
+        }
+
+        .search-btn:active:not(:disabled) {
+            transform: translateY(0);
+        }
+        
+        .search-btn:disabled {
+            background: rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.4);
+            cursor: not-allowed;
+            box-shadow: none;
+            filter: grayscale(1);
+        }
+
+        /* Results Area */
+        .results-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.5s ease;
+        }
+
+        .results-container.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .pane {
+            background: var(--bg-card);
+            border: 1px solid var(--border-glass);
+            border-radius: 16px;
+            padding: 1.5rem;
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            height: fit-content;
+        }
+
+        .pane-header {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            border-bottom: 1px solid var(--border-glass);
+            padding-bottom: 1rem;
+        }
+
+        .pane-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .pane-title.ai-title {
+            color: #fff;
+        }
+
+        .pane-title.code-title {
+            color: var(--text-muted);
+        }
+
+        /* AI Text */
+        .ai-explanation {
+            font-size: 1.05rem;
+            line-height: 1.7;
+            color: #d1d4e0;
+            white-space: pre-wrap;
+        }
+
+        .ai-explanation strong {
+            color: var(--accent-secondary);
+        }
+
+        /* Code Chunks */
+        .chunks-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .code-chunk {
+            background: rgba(10, 11, 16, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+
+        .code-chunk:hover {
+            transform: translateY(-2px);
+            border-color: rgba(0, 210, 255, 0.3);
+        }
+
+        .chunk-header {
+            background: rgba(255, 255, 255, 0.03);
+            padding: 0.75rem 1rem;
+            font-size: 0.85rem;
+            display: flex;
+            justify-content: space-between;
+            color: var(--text-muted);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .chunk-symbol {
+            color: var(--accent-secondary);
+            font-family: var(--font-code);
+            font-weight: 500;
+        }
+
+        .code-block {
+            margin: 0;
+            padding: 1rem;
+            font-family: var(--font-code);
+            font-size: 0.85rem;
+            line-height: 1.5;
+            color: #a9b1d6;
+            overflow-x: auto;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+
+        .explain-btn {
+            background: rgba(138, 43, 226, 0.15);
+            border: 1px solid rgba(138, 43, 226, 0.3);
+            border-left: none;
+            border-right: none;
+            border-bottom: none;
+            color: var(--text-main);
+            width: 100%;
+            padding: 0.75rem;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-family: var(--font-ui);
+            font-weight: 600;
+            transition: all 0.2s;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .explain-btn:hover {
+            background: rgba(138, 43, 226, 0.25);
+            color: var(--accent-secondary);
+        }
+
+        .chunk-explanation {
+            display: none;
+            padding: 1rem;
+            font-size: 0.9rem;
+            color: #d1d4e0;
+            background: rgba(0, 0, 0, 0.3);
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            line-height: 1.6;
+        }
+
+        .chunk-explanation.active {
+            display: block;
+            animation: fadeInDown 0.3s ease;
+        }
+
+        /* Metrics Table */
+        .metrics-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.95rem;
+        }
+
+        .metrics-table th,
+        .metrics-table td {
+            padding: 0.85rem 1rem;
+            text-align: left;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .metrics-table th {
+            color: var(--text-muted);
+            font-weight: 600;
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .metrics-table td {
+            color: #fff;
+            font-family: var(--font-code);
+        }
+
+        /* Loading State */
+        .loader {
+            display: none;
+            justify-content: center;
+            align-items: center;
+            padding: 4rem;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .loader.active {
+            display: flex;
+        }
+
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 3px solid rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            border-top-color: var(--accent-secondary);
+            border-right-color: var(--accent-primary);
+            animation: spin 1s linear infinite;
+        }
+
+        .loader-text {
+            color: var(--text-muted);
+            font-weight: 500;
+            animation: pulseText 1.5s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulseText {
+
+            0%,
+            100% {
+                opacity: 0.6;
+            }
+
+            50% {
+                opacity: 1;
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .results-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <header>
+            <h1>Code Intelligence System</h1>
+            <p class="subtitle">Semantic Retrieval + Generative Reasoning Architecture</p>
+        </header>
+
+        <!-- New Dynamic Repo Indexer -->
+        <div class="repo-indexer"
+            style="text-align: center; margin-bottom: 2.5rem; animation: fadeInDown 0.9s ease-out;">
+            <div style="display:flex; gap:0.5rem; justify-content:center; max-width:800px; width:100%; margin:0 auto;">
+                <input type="url" id="repo-url-input" class="search-input"
+                    style="border: 1px solid var(--border-glass); border-radius: 8px; padding: 0.5rem 1rem; flex-grow:1;"
+                    placeholder="Paste GitHub Repo URL (e.g., https://github.com/user/repo)" autocomplete="off">
+                <button id="index-repo-btn" class="search-btn" style="padding: 0.5rem 1.5rem; font-size:0.9rem;">Index & Sync ⚙</button>
+            </div>
+            <div id="repo-status"
+                style="margin-top:0.75rem; color:var(--accent-secondary); font-size:0.85rem; font-weight:500;">Currently
+                mapped to local context. Paste a GitHub link to override.</div>
+        </div>
+
+        <div class="search-container">
+            <form id="search-form" class="search-box">
+                <input type="text" id="query-input" class="search-input"
+                    placeholder="Provide a GitHub link to unlock semantic querying..." autocomplete="off" required disabled>
+                <button type="submit" id="main-search-btn" class="search-btn" disabled>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                    Synthesize
+                </button>
+            </form>
+        </div>
+
+        <div id="loader" class="loader">
+            <div class="spinner"></div>
+            <div class="loader-text">Retrieving code blocks and generating reasoning...</div>
+        </div>
+
+        <div id="results" class="results-container">
+            <!-- AI Reasoning Pane -->
+            <div class="pane">
+                <div class="pane-header">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--accent-primary)"
+                        stroke-width="2">
+                        <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+                    </svg>
+                    <h2 class="pane-title ai-title">AI Explanation</h2>
+                </div>
+                <div id="ai-output" class="ai-explanation">
+                    <!-- AI text goes here -->
+                </div>
+            </div>
+
+            <!-- Context Pane -->
+            <div class="pane">
+                <div class="pane-header">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--accent-secondary)"
+                        stroke-width="2">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                        <polyline points="14 2 14 8 20 8"></polyline>
+                        <line x1="16" y1="13" x2="8" y2="13"></line>
+                        <line x1="16" y1="17" x2="8" y2="17"></line>
+                        <polyline points="10 9 9 9 8 9"></polyline>
+                    </svg>
+                    <h2 class="pane-title code-title">Retrieved Context</h2>
+                </div>
+                <div id="chunks-output" class="chunks-list">
+                    <!-- Chunks go here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Performance Metrics Pane -->
+        <div id="metrics-pane" class="pane" style="margin-top: 2rem; display: none; animation: fadeInUp 0.5s ease;">
+            <div class="pane-header">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#00ff88" stroke-width="2">
+                    <path d="M12 20V10M18 20V4M6 20v-4" />
+                </svg>
+                <h2 class="pane-title" style="color: #fff;">Performance Metrics</h2>
+            </div>
+
+            <div style="color: var(--accent-secondary); margin-bottom: 0.5rem; font-weight: 500;" id="metric-repo-name">
+                Repo: ...</div>
+            <table class="metrics-table">
+                <thead>
+                    <tr>
+                        <th>Metric Phase</th>
+                        <th>Observed Latency / Value</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Total Embedded Chunks</td>
+                        <td id="metric-chunks">0</td>
+                    </tr>
+                    <tr>
+                        <td>Vector DB Retrieval Time</td>
+                        <td id="metric-retrieval">0 ms</td>
+                    </tr>
+                    <tr>
+                        <td>LLM Pipeline Generation Time</td>
+                        <td id="metric-gen">0 seconds</td>
+                    </tr>
+                    <tr>
+                        <td>Total End-to-End Response Time</td>
+                        <td id="metric-total">0 seconds</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        // Dynamic Repo Indexing
+        document.getElementById('index-repo-btn').addEventListener('click', async () => {
+            const repoUrl = document.getElementById('repo-url-input').value.trim();
+            if (!repoUrl) return alert("Please enter a valid GitHub URL!");
+
+            const statusText = document.getElementById('repo-status');
+            const btn = document.getElementById('index-repo-btn');
+
+            btn.disabled = true;
+            statusText.style.color = 'var(--text-muted)';
+            statusText.innerText = "Cloning, Parsing AST, & Generating Vector Embeddings... (this may take a few minutes)";
+
+            try {
+                const res = await fetch('/api/index_repo', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ repo_url: repoUrl })
+                });
+                const data = await res.json();
+
+                if (data.error) throw new Error(data.error);
+
+                statusText.style.color = '#00ff88';
+                statusText.innerText = "✅ Successfully indexed! Ready to query: " + data.collection_name;
+                
+                // Unlock main query box
+                const mainInput = document.getElementById('query-input');
+                const mainBtn = document.getElementById('main-search-btn');
+                mainInput.disabled = false;
+                mainBtn.disabled = false;
+                mainInput.placeholder = "Ask a question about " + data.collection_name + "...";
+                
+                document.getElementById('repo-url-input').value = ""; // Clear input
+                document.getElementById('results').classList.remove('visible'); // Clear old chunks
+                document.getElementById('metrics-pane').style.display = 'none'; // Clear old chunks
+            } catch (err) {
+                statusText.style.color = '#ff4444';
+                statusText.innerText = "Error: " + err.message;
+            } finally {
+                btn.disabled = false;
+            }
+        });
+
+        // Main Knowledge Query System
+        document.getElementById('search-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const query = document.getElementById('query-input').value.trim();
+            if (!query) return;
+
+            // UI States
+            const btn = document.getElementById('main-search-btn');
+            const loader = document.getElementById('loader');
+            const results = document.getElementById('results');
+
+            btn.disabled = true;
+            btn.style.opacity = '0.7';
+            results.classList.remove('visible');
+
+            // Wait for fade out
+            setTimeout(() => {
+                loader.classList.add('active');
+            }, 300);
+
+            try {
+                const response = await fetch('/api/query', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ query })
+                });
+
+                const data = await response.json();
+
+                if (data.error) throw new Error(data.error);
+
+                // Populate AI Explanation
+                document.getElementById('ai-output').innerText = data.explanation;
+
+                // Populate Metrics
+                if (data.metrics) {
+                    document.getElementById('metric-repo-name').innerText = "Repo Context: " + data.metrics.repo_name;
+                    document.getElementById('metric-chunks').innerText = data.metrics.total_chunks;
+                    document.getElementById('metric-retrieval').innerText = data.metrics.retrieval_time_ms + " ms";
+                    document.getElementById('metric-gen').innerText = data.metrics.generation_time_s + " seconds";
+                    document.getElementById('metric-total').innerText = data.metrics.total_response_time_s + " seconds";
+                    document.getElementById('metrics-pane').style.display = 'flex';
+                }
+
+                // Populate Code Chunks
+                const chunksContainer = document.getElementById('chunks-output');
+                chunksContainer.innerHTML = '';
+
+                data.chunks.forEach((chunk, index) => {
+                    const chunkEl = document.createElement('div');
+                    chunkEl.className = 'code-chunk';
+                    chunkEl.innerHTML = `
+                        <div class="chunk-header">
+                            <span class="chunk-file">${chunk.file.split('/').pop() || chunk.file}</span>
+                            <span class="chunk-symbol">${chunk.symbol}</span>
+                        </div>
+                        <pre class="code-block">${chunk.preview}</pre>
+                        <button class="explain-btn">Code Explainer ✨</button>
+                        <div class="chunk-explanation"></div>
+                    `;
+
+                    // Attach Code Explainer Logic
+                    const explainBtn = chunkEl.querySelector('.explain-btn');
+                    const explainContainer = chunkEl.querySelector('.chunk-explanation');
+
+                    explainBtn.addEventListener('click', async () => {
+                        // Toggle logic
+                        if (explainContainer.classList.contains('active')) {
+                            explainContainer.classList.remove('active');
+                            explainBtn.innerHTML = 'Code Explainer ✨';
+                            return;
+                        }
+
+                        explainBtn.innerHTML = 'Thinking... <div class="spinner" style="width:14px;height:14px;border-width:2px;margin:0;"></div>';
+
+                        try {
+                            const explRes = await fetch('/api/explain_snippet', {
+                                method: 'POST',
+                                headers: { 'Content-Type': 'application/json' },
+                                body: JSON.stringify({ code: chunk.full_code, query: query })
+                            });
+
+                            if (explRes.status === 404) {
+                                alert("Server Error 404: The Explainer Endpoint is missing!\n\nYou must restart the `python app.py` server in your terminal so it can load the new button logic!");
+                                explainBtn.innerHTML = 'Code Explainer ✨';
+                                return;
+                            }
+
+                            const explData = await explRes.json();
+                            explainContainer.innerText = explData.explanation || "No explanation returned.";
+                            explainContainer.classList.add('active');
+                            explainBtn.innerHTML = 'Close Explainer ✖';
+                        } catch (err) {
+                            alert("Failed to connect to Python backend: " + err.message + "\nCheck terminal for errors.");
+                            explainBtn.innerHTML = 'Code Explainer ✨';
+                        }
+                    });
+
+                    chunksContainer.appendChild(chunkEl);
+                });
+
+                // Smooth Reveal
+                loader.classList.remove('active');
+                setTimeout(() => results.classList.add('visible'), 50);
+
+            } catch (error) {
+                alert("Error connecting to the intelligence server: " + error.message);
+                loader.classList.remove('active');
+            } finally {
+                btn.disabled = false;
+                btn.style.opacity = '1';
+            }
+        });
+    </script>
+</body>
+
+</html>
