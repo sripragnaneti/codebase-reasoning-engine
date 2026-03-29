@@ -18,7 +18,7 @@ A local Retrieval-Augmented Generation (RAG) tool for querying GitHub repositori
 
 1. Clone the repository:
    ```bash
-   git clone https://github.com/your-username/codebase-reasoning-engine.git
+   git clone https://github.com/sripragnaneti/codebase-reasoning-engine.git
    cd codebase-reasoning-engine
    ```
 
